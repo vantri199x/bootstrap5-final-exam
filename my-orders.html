@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn &amp; lịch đặt bàn của tôi | Caffè Portico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main>
+    <section class="page-banner py-4">
+      <div class="container">
+        <span class="badge bg-terracotta rounded-pill px-3 py-2 mb-2 fw-medium">Lịch sử cá nhân</span>
+        <h1 class="h2 fw-bold mb-1">Đơn nước &amp; lịch đặt bàn của bạn</h1>
+        <p class="mb-0 text-light text-opacity-75 small">Xem trạng thái pha chế, hóa đơn đã thanh toán hoặc hủy yêu cầu khi còn đang chờ quán xác nhận.</p>
+      </div>
+    </section>
+
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <ul class="nav nav-tabs mb-4" id="myActivityTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active fw-semibold"
+              id="orders-tab-btn"
+              data-bs-toggle="tab"
+              data-bs-target="#ordersTabPane"
+              type="button"
+              role="tab"
+            >
+              <i class="bi bi-cup-hot me-1"></i>Đơn gọi món
+              <span id="myOrdersCountBadge" class="badge rounded-pill bg-cobalt ms-1 num-text">0</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link fw-semibold"
+              id="bookings-tab-btn"
+              data-bs-toggle="tab"
+              data-bs-target="#bookingsTabPane"
+              type="button"
+              role="tab"
+            >
+              <i class="bi bi-calendar2-check me-1"></i>Lịch đặt bàn
+              <span id="myBookingsCountBadge" class="badge rounded-pill bg-terracotta ms-1 num-text">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="ordersTabPane" role="tabpanel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div class="nav nav-pills gap-2" id="myOrderStatusFilter">
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-order-filter="all">Tất cả</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="pending">Chờ xác nhận</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="preparing">Đang pha chế</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="served">Đã phục vụ</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="paid">Đã thanh toán</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="cancelled">Đã hủy</button>
+              </div>
+              <a href="menu.html" class="btn btn-sm btn-terracotta rounded-pill px-3">
+                <i class="bi bi-plus-circle me-1"></i>Gọi thêm đơn mới
+              </a>
+            </div>
+            <div id="myOrdersListHost" class="d-grid gap-3"></div>
+          </div>
+
+          <div class="tab-pane fade" id="bookingsTabPane" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="small text-muted">Bạn có thể hủy lịch hẹn khi trạng thái đang là <strong>Chờ xác nhận</strong>.</span>
+              <a href="booking.html" class="btn btn-sm btn-terracotta rounded-pill px-3">
+                <i class="bi bi-calendar-plus me-1"></i>Đặt bàn mới
+              </a>
+            </div>
+            <div id="myBookingsListHost" class="row g-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/my-orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 920" width="800" height="920">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b4d89"/>
+      <stop offset="55%" stop-color="#4c86c6"/>
+      <stop offset="100%" stop-color="#e9d5b5"/>
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16437a"/>
+      <stop offset="100%" stop-color="#2a6cb0"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf7f2"/>
+      <stop offset="100%" stop-color="#ebe1d1"/>
+    </linearGradient>
+    <clipPath id="archClip">
+      <path d="M90 880 V400 A310 310 0 0 1 710 400 V880 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="920" fill="url(#wallGrad)"/>
+  <g clip-path="url(#archClip)">
+    <rect x="80" y="80" width="640" height="520" fill="url(#skyGrad)"/>
+    <circle cx="540" cy="270" r="68" fill="#f7e3b5" opacity="0.88"/>
+    <path d="M80 510 Q240 465 400 500 T720 490 V620 H80 Z" fill="#d8c09d" opacity="0.7"/>
+    <rect x="80" y="530" width="640" height="190" fill="url(#seaGrad)"/>
+    <path d="M130 570 H310 M420 595 H640 M200 625 H490" stroke="#9ec5eb" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <rect x="80" y="700" width="640" height="190" fill="#e5d4ba"/>
+    <path d="M80 700 H720" stroke="#c65d3b" stroke-width="6"/>
+    <path d="M150 700 L90 880 M280 700 L250 880 M400 700 L400 880 M520 700 L550 880 M650 700 L710 880" stroke="#cdb592" stroke-width="2"/>
+    <path d="M80 755 H720 M80 815 H720" stroke="#cdb592" stroke-width="2"/>
+    <path d="M155 680 L175 770 H245 L265 680 Z" fill="#c65d3b"/>
+    <rect x="148" y="668" width="124" height="18" rx="6" fill="#a8492a"/>
+    <ellipse cx="210" cy="600" rx="68" ry="74" fill="#556b4d"/>
+    <ellipse cx="178" cy="618" rx="45" ry="50" fill="#68805e"/>
+    <ellipse cx="242" cy="615" rx="42" ry="48" fill="#46593f"/>
+    <ellipse cx="440" cy="765" rx="175" ry="42" fill="#faf7f2" stroke="#c8963e" stroke-width="5"/>
+    <rect x="424" y="805" width="32" height="75" fill="#c8963e"/>
+    <ellipse cx="385" cy="756" rx="44" ry="12" fill="#dfc9a6"/>
+    <path d="M356 724 H414 V742 A29 29 0 0 1 385 765 A29 29 0 0 1 356 742 Z" fill="#1b4d89"/>
+    <path d="M414 730 H424 A8 8 0 0 1 424 746 H412" fill="none" stroke="#1b4d89" stroke-width="5"/>
+    <path d="M475 752 Q505 724 548 748 Q522 768 475 752 Z" fill="#c8833b"/>
+    <path d="M490 746 Q512 734 534 747" fill="none" stroke="#f5deb3" stroke-width="3"/>
+  </g>
+  <path d="M90 880 V400 A310 310 0 0 1 710 400 V880" fill="none" stroke="#dfc9a6" stroke-width="26"/>
+  <path d="M77 880 V400 A323 323 0 0 1 723 400 V880" fill="none" stroke="#c65d3b" stroke-width="5"/>
+  <rect x="58" y="395" width="64" height="485" fill="#efe6d8" stroke="#c8b08a" stroke-width="3"/>
+  <rect x="678" y="395" width="64" height="485" fill="#efe6d8" stroke="#c8b08a" stroke-width="3"/>
+  <line x1="76" y1="415" x2="76" y2="865" stroke="#cbb490" stroke-width="3"/>
+  <line x1="90" y1="415" x2="90" y2="865" stroke="#cbb490" stroke-width="3"/>
+  <line x1="104" y1="415" x2="104" y2="865" stroke="#cbb490" stroke-width="3"/>
+  <line x1="696" y1="415" x2="696" y2="865" stroke="#cbb490" stroke-width="3"/>
+  <line x1="710" y1="415" x2="710" y2="865" stroke="#cbb490" stroke-width="3"/>
+  <line x1="724" y1="415" x2="724" y2="865" stroke="#cbb490" stroke-width="3"/>
+  <rect x="48" y="378" width="84" height="20" rx="5" fill="#c8963e"/>
+  <rect x="668" y="378" width="84" height="20" rx="5" fill="#c8963e"/>
+  <polygon points="376,66 424,66 414,112 386,112" fill="#c65d3b"/>
+  <rect x="36" y="876" width="728" height="24" rx="4" fill="#c65d3b"/>
+</svg>

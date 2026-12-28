@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập | Caffè Portico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header id="appNavbar"></header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-center g-4 align-items-start">
+        <div class="col-md-8 col-lg-5">
+          <div class="auth-arch-card p-4 p-md-5">
+            <div class="text-center mb-4">
+              <img src="assets/logo-arch.svg" alt="Caffè Portico" width="58" height="58" class="mb-2">
+              <span class="section-eyebrow d-block mb-1">Tài khoản Portico</span>
+              <h1 class="h2 fw-bold text-cobalt mb-1">Đăng nhập</h1>
+              <p class="small text-muted mb-0">Vào tài khoản để đặt bàn trước, gọi món hoặc mở ca làm việc tại quán.</p>
+            </div>
+
+            <div id="loginErrorAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+
+            <form id="loginForm" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="loginUsername" class="form-label fw-semibold">Tên đăng nhập</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-plaster"><i class="bi bi-person text-cobalt"></i></span>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="loginUsername"
+                    placeholder="Nhập tên đăng nhập"
+                    autocomplete="username"
+                    required
+                  >
+                  <div class="invalid-feedback">Bạn chưa nhập tên đăng nhập.</div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="loginPassword" class="form-label fw-semibold">Mật khẩu</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-plaster"><i class="bi bi-lock text-cobalt"></i></span>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="loginPassword"
+                    placeholder="Nhập mật khẩu"
+                    autocomplete="current-password"
+                    required
+                  >
+                  <button class="btn btn-outline-secondary" type="button" id="toggleLoginPwdBtn" aria-label="Hiện hoặc ẩn mật khẩu">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <div class="invalid-feedback">Bạn chưa nhập mật khẩu.</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold mb-3">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+              </button>
+            </form>
+
+            <div class="text-center small text-muted">
+              Lần đầu ghé quán?
+              <a href="register.html" class="fw-semibold text-terracotta text-decoration-none">Tạo tài khoản khách hàng</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8 col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 bg-plaster">
+            <div class="card-body p-4">
+              <span class="section-eyebrow mb-2"><i class="bi bi-key"></i>Dùng thử nhanh</span>
+              <h2 class="h5 font-serif fw-bold text-cobalt mb-2">Tài khoản có sẵn theo từng vai trò</h2>
+              <p class="small text-muted mb-3">
+                Bấm vào một dòng bên dưới để điền sẵn tên đăng nhập và mật khẩu dùng thử:
+              </p>
+
+              <div class="d-grid gap-2">
+                <button
+                  type="button"
+                  class="btn btn-light text-start border p-3 rounded-3 d-flex justify-content-between align-items-center"
+                  data-demo-user="khach"
+                  data-demo-pass="Khach@123"
+                >
+                  <div>
+                    <div class="fw-bold text-cobalt"><i class="bi bi-person-heart me-2 text-terracotta"></i>Khách hàng (Lê Hoàng Nam)</div>
+                    <div class="small text-muted">Tài khoản: <code>khach</code> • Mật khẩu: <code>Khach@123</code></div>
+                  </div>
+                  <span class="badge bg-primary rounded-pill">Chọn</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-light text-start border p-3 rounded-3 d-flex justify-content-between align-items-center"
+                  data-demo-user="nhanvien"
+                  data-demo-pass="Nhanvien@123"
+                >
+                  <div>
+                    <div class="fw-bold text-cobalt"><i class="bi bi-shop me-2 text-olive"></i>Nhân viên quầy (Trần Thu Hà)</div>
+                    <div class="small text-muted">Tài khoản: <code>nhanvien</code> • Mật khẩu: <code>Nhanvien@123</code></div>
+                  </div>
+                  <span class="badge bg-olive rounded-pill">Chọn</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-light text-start border p-3 rounded-3 d-flex justify-content-between align-items-center"
+                  data-demo-user="admin"
+                  data-demo-pass="Admin@123"
+                >
+                  <div>
+                    <div class="fw-bold text-cobalt"><i class="bi bi-shield-lock me-2 text-warning"></i>Quản lý quán (Nguyễn Minh Quân)</div>
+                    <div class="small text-muted">Tài khoản: <code>admin</code> • Mật khẩu: <code>Admin@123</code></div>
+                  </div>
+                  <span class="badge bg-terracotta rounded-pill">Chọn</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b4d89"/>
+      <stop offset="100%" stop-color="#123560"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="24" fill="#faf7f2" stroke="#c65d3b" stroke-width="4"/>
+  <path d="M24 98 V56 A36 36 0 0 1 96 56 V98 Z" fill="url(#archBg)"/>
+  <path d="M20 56 A40 40 0 0 1 100 56" fill="none" stroke="#c8963e" stroke-width="4"/>
+  <rect x="20" y="54" width="10" height="42" fill="#dfc9a6" rx="2"/>
+  <rect x="90" y="54" width="10" height="42" fill="#dfc9a6" rx="2"/>
+  <rect x="17" y="50" width="16" height="5" fill="#c65d3b" rx="2"/>
+  <rect x="87" y="50" width="16" height="5" fill="#c65d3b" rx="2"/>
+  <rect x="16" y="95" width="88" height="6" fill="#c65d3b" rx="2"/>
+  <path d="M44 68 H72 V76 A14 14 0 0 1 58 90 A14 14 0 0 1 44 76 Z" fill="#faf7f2"/>
+  <path d="M72 71 H76 A5 5 0 0 1 76 81 H71" fill="none" stroke="#faf7f2" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M53 62 Q51 56 55 52" fill="none" stroke="#dfc9a6" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M61 62 Q59 54 63 50" fill="none" stroke="#dfc9a6" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

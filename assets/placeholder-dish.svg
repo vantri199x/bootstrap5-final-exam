@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#f3ece1"/>
+  <rect x="18" y="18" width="564" height="414" rx="18" fill="#faf7f2" stroke="#dfc9a6" stroke-width="3"/>
+  <circle cx="300" cy="205" r="105" fill="#efe5d4" stroke="#1b4d89" stroke-width="3" stroke-dasharray="10 6"/>
+  <circle cx="300" cy="205" r="78" fill="#faf7f2" stroke="#c65d3b" stroke-width="2"/>
+  <path d="M262 192 H330 V214 A34 34 0 0 1 296 248 A34 34 0 0 1 262 214 Z" fill="#1b4d89"/>
+  <path d="M330 198 H342 A11 11 0 0 1 342 220 H328" fill="none" stroke="#1b4d89" stroke-width="6" stroke-linecap="round"/>
+  <path d="M285 178 Q281 165 290 156" fill="none" stroke="#c65d3b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M305 178 Q301 162 311 152" fill="none" stroke="#c65d3b" stroke-width="4" stroke-linecap="round"/>
+  <text x="300" y="355" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#1b4d89">Caffè Portico</text>
+  <text x="300" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#6c655c">Hương vị Địa Trung Hải</text>
+</svg>
