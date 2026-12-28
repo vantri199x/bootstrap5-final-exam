@@ -16,32 +16,26 @@
     </radialGradient>
   </defs>
 
-  <!-- Limewash Majolica tile -->
   <rect x="4" y="4" width="152" height="152" rx="28" fill="#faf7f2"/>
   <rect x="9.5" y="9.5" width="141" height="141" rx="23" fill="none" stroke="#dfc9a6" stroke-width="2"/>
   <circle cx="24" cy="24" r="3" fill="#c8963e"/>
   <circle cx="136" cy="24" r="3" fill="#c8963e"/>
 
-  <!-- Travertine arch surround with terracotta edge -->
   <path d="M26 136 V70 A54 54 0 0 1 134 70 V136 Z" fill="url(#porticoStone)" stroke="#c65d3b" stroke-width="3" stroke-linejoin="round"/>
   <path d="M33.2 43 L44.5 49.5 M53 23.2 L59.5 34.5 M107 23.2 L100.5 34.5 M126.8 43 L115.5 49.5 M26 92 H39 M26 112 H39 M121 92 H134 M121 112 H134" stroke="#c6ac85" stroke-width="1.5" stroke-linecap="round"/>
 
-  <!-- Doric capitals and keystone -->
   <rect x="22" y="64" width="18" height="9" rx="2" fill="#c65d3b"/>
   <rect x="120" y="64" width="18" height="9" rx="2" fill="#c65d3b"/>
   <rect x="24" y="74" width="14" height="2.5" rx="1" fill="#c8963e"/>
   <rect x="122" y="74" width="14" height="2.5" rx="1" fill="#c8963e"/>
   <path d="M71 12 H89 L86 30 H74 Z" fill="#c65d3b" stroke="#c8963e" stroke-width="1.5" stroke-linejoin="round"/>
 
-  <!-- Cobalt arch opening, golden sunrise -->
   <path d="M39 136 V70 A41 41 0 0 1 121 70 V136 Z" fill="url(#porticoSky)"/>
   <path d="M48 112 A32 32 0 0 1 112 112 Z" fill="url(#porticoSun)" opacity="0.95"/>
   <path d="M39 112 H121" stroke="#c8963e" stroke-width="1.5" opacity="0.7"/>
 
-  <!-- Steam -->
   <path d="M69 78 Q65 71 69 64 M80 76 Q76 68 80 60 M91 78 Q87 71 91 64" fill="none" stroke="#f5e6cb" stroke-width="2.6" stroke-linecap="round"/>
 
-  <!-- Espresso cup and saucer -->
   <ellipse cx="80" cy="115" rx="34" ry="6.5" fill="#faf7f2" stroke="#c8963e" stroke-width="2"/>
   <path d="M101 90 H107 A8 8 0 0 1 107 106 H99" fill="none" stroke="#123663" stroke-width="7.5" stroke-linecap="round"/>
   <path d="M101 90 H107 A8 8 0 0 1 107 106 H99" fill="none" stroke="#faf7f2" stroke-width="5" stroke-linecap="round"/>
@@ -50,7 +44,6 @@
   <ellipse cx="80" cy="87" rx="22" ry="5" fill="#faf7f2" stroke="#123663" stroke-width="2"/>
   <ellipse cx="80" cy="87" rx="17.5" ry="3" fill="#8f4e32"/>
 
-  <!-- Terracotta plinth -->
   <rect x="18" y="132" width="124" height="10" rx="3" fill="#c65d3b"/>
   <rect x="18" y="130" width="124" height="3" rx="1.5" fill="#c8963e"/>
 </svg>

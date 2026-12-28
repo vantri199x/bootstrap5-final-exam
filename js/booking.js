@@ -101,6 +101,18 @@
       selectedTableId = "";
     }
 
+    const fbBox = document.getElementById("selectedTableFeedbackBox");
+    if (fbBox) {
+      const picked = selectedTableId ? ns.storage.getTableById(selectedTableId) : null;
+      if (picked) {
+        fbBox.className = "small text-olive fw-semibold mt-1";
+        fbBox.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Đang giữ chọn: ${esc(picked.name)} (${esc(picked.area)} • tối đa ${picked.capacity} ghế)`;
+      } else {
+        fbBox.className = "form-text small";
+        fbBox.textContent = "Chỉ những bàn đủ ghế và còn trống trong khung 2 tiếng mới chọn được.";
+      }
+    }
+
     let selectHtml = `<option value="">-- Chọn bàn phù hợp --</option>`;
     ns.AREAS.forEach(function (area) {
       if (slot.areaVal !== "all" && slot.areaVal !== area) {

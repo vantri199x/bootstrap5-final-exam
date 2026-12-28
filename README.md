@@ -15,9 +15,9 @@ Giao diện được thiết kế theo **phong cách Địa Trung Hải kết h�
 - **HTML5 & CSS3**: Bố cục ngữ nghĩa, ghi đè biến gốc `--bs-*` của Bootstrap, biểu đồ cột bằng CSS Flexbox, quy tắc `@media print` chuyên biệt để in hóa đơn sạch gọn.
 - **Bootstrap 5.3.3 (CDN) & Bootstrap Icons 1.11.3**: Giữ vai trò chủ đạo trong toàn bộ giao diện (`Grid`, `Utilities`, `Navbar`, `Card`, `Modal`, `Table`, `Form Validation`, `Offcanvas`, `Toast`, `Tabs/Pills`, `Pagination`).
 - **JavaScript thuần (Vanilla JS - ES6+)**: Tổ chức theo mô-đun IIFE dưới namespace `window.Portico`, dùng thẻ `<script>` thường (không dùng ES Module, không `fetch` tệp cục bộ, không jQuery, không framework ngoài, không bước build).
-- **Google Fonts hỗ trợ tiếng Việt**: `Playfair Display` cho tiêu đề và `Be Vietnam Pro` (bật `lining-nums tabular-nums`) cho nội dung và số liệu tiền tệ.
+- **Google Fonts hỗ trợ tiếng Việt**: Cặp chữ nghệ thuật cổ điển Hy Lạp – La Mã `Cormorant Garamond` & `Playfair Display` cho tiêu đề, chữ khắc in hoa (inscription) và chữ cái đầu đoạn (drop-cap); kết hợp `Be Vietnam Pro` (bật `lining-nums tabular-nums`) cho nội dung và toàn bộ số liệu tiền tệ.
 - **Lưu trữ phía trình duyệt**:
-  - `localStorage`: lưu bền vững người dùng, món ăn, sơ đồ bàn, giỏ món, lịch đặt bàn, đơn hàng và lịch sử hóa đơn.
+  - `localStorage`: lưu bền vững người dùng, món ăn, sơ đồ bàn, giỏ món, lịch đặt bàn, đơn hàng, lịch sử hóa đơn và phản hồi đánh giá hai chiều của khách hàng (`portico_feedbacks`).
   - `sessionStorage`: lưu phiên đăng nhập hiện tại và thông báo chuyển trang.
 - **An toàn hiển thị**: Mọi dữ liệu do người dùng nhập đều đi qua hàm lọc `escapeHtml()` trước khi đưa vào DOM nhằm ngăn lỗi chèn mã HTML/XSS; toàn bộ hình ảnh đều gắn bộ xử lý `onerror` tự động chuyển sang ảnh SVG dự phòng khi URL ảnh gặp sự cố.
 
@@ -60,6 +60,8 @@ bootstrap5-final-exam/
     ├── tile-pattern.svg        # Họa tiết dải gạch men Majolica
     ├── placeholder-dish.svg    # Hình dự phòng khi ảnh món ăn bị lỗi tải
     ├── placeholder-space.svg   # Hình dự phòng khi ảnh không gian/mã QR bị lỗi tải
+    ├── greek-meander.svg       # Đường diềm kỷ hà Hy Lạp (Greek Key / Meander)
+    ├── laurel-divider.svg      # Hoa văn nhành ô liu – nguyệt quế ngăn cách cổ điển
     └── qr-payment.jpg          # Ảnh mã VietQR thanh toán chuyển khoản của quán
 ```
 

@@ -10,6 +10,7 @@ window.Portico = window.Portico || {};
     BOOKINGS: "portico_bookings",
     ORDERS: "portico_orders",
     INVOICES: "portico_invoices",
+    FEEDBACKS: "portico_feedbacks",
     SESSION: "portico_session",
     FLASH: "portico_flash"
   };
@@ -197,6 +198,53 @@ window.Portico = window.Portico || {};
 
   function saveInvoices(invoices) {
     setLocal(KEYS.INVOICES, invoices);
+  }
+
+  function getFeedbacks() {
+    return getLocal(KEYS.FEEDBACKS, []);
+  }
+
+  function saveFeedbacks(feedbacks) {
+    setLocal(KEYS.FEEDBACKS, feedbacks);
+  }
+
+  function addFeedback(payload) {
+    const senderName = String(payload.senderName || "").trim();
+    const phone = String(payload.phone || "").trim();
+    const topic = String(payload.topic || "Đồ uống").trim();
+    const content = String(payload.content || "").trim();
+    const rating = Math.min(5, Math.max(1, parseInt(payload.rating, 10) || 5));
+
+    if (senderName.length < 2) {
+      return { ok: false, message: "Vui lòng nhập tên của bạn (ít nhất 2 ký tự)." };
+    }
+    if (phone && !/^0\d{9,10}$/.test(phone)) {
+      return { ok: false, message: "Số điện thoại gồm 10–11 chữ số và bắt đầu bằng số 0." };
+    }
+    if (content.length < 6) {
+      return { ok: false, message: "Nội dung chia sẻ cần ít nhất 6 ký tự." };
+    }
+
+    const entry = {
+      id: generateId("FB"),
+      userId: String(payload.userId || ""),
+      orderId: String(payload.orderId || ""),
+      senderName: senderName,
+      phone: phone,
+      topic: topic,
+      rating: rating,
+      content: content,
+      visible: true,
+      replyText: "",
+      repliedBy: "",
+      repliedAt: "",
+      createdAt: new Date().toISOString()
+    };
+
+    const list = getFeedbacks();
+    list.unshift(entry);
+    saveFeedbacks(list);
+    return { ok: true, feedback: entry };
   }
 
   function getActiveCartOwnerKey() {
@@ -471,6 +519,9 @@ window.Portico = window.Portico || {};
     saveOrders: saveOrders,
     getInvoices: getInvoices,
     saveInvoices: saveInvoices,
+    getFeedbacks: getFeedbacks,
+    saveFeedbacks: saveFeedbacks,
+    addFeedback: addFeedback,
     getCart: getCart,
     saveCart: saveCart,
     getCartDetailed: getCartDetailed,

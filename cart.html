@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-arch.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
@@ -18,16 +18,17 @@
   <main>
     <section class="page-banner py-4">
       <div class="container">
-        <span class="badge bg-terracotta rounded-pill px-3 py-2 mb-2 fw-medium">Gọi món</span>
+        <span class="badge bg-terracotta rounded-pill px-3 py-2 mb-2 fw-medium">Convivium · Gọi món</span>
         <h1 class="h2 fw-bold mb-1">Giỏ món bạn đã chọn</h1>
         <p class="mb-0 text-light text-opacity-75 small">Xem lại số lượng, dặn thêm ít đá hay ít ngọt trước khi gửi quầy pha chế.</p>
       </div>
     </section>
+    <div class="greek-meander-band"></div>
 
     <section class="py-4 py-lg-5">
       <div class="container">
-        <div id="cartEmptyState" class="card border-0 shadow-sm rounded-4 p-5 text-center d-none">
-          <i class="bi bi-bag-heart display-4 text-terracotta mb-3"></i>
+        <div id="cartEmptyState" class="marble-plaque p-5 text-center d-none">
+          <i class="bi bi-bag-heart display-4 text-terracotta mb-3 d-block"></i>
           <h2 class="h4 font-serif fw-bold text-cobalt mb-2">Giỏ món của bạn đang trống</h2>
           <p class="text-muted mb-4">Bạn ghé qua thực đơn chọn ly cà phê hay phần bánh nướng sáng nhé.</p>
           <div>
@@ -39,91 +40,79 @@
 
         <div id="cartContentRow" class="row g-4">
           <div class="col-lg-8">
-            <div class="card border-0 shadow-sm rounded-4">
-              <div class="card-header bg-white border-bottom py-3 px-4 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-top-4">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+              <div class="card-header bg-white border-bottom py-3 px-3 px-sm-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h2 class="h5 font-serif fw-bold text-cobalt mb-0">Danh sách món (<span id="cartTotalQtyLabel" class="num-text">0</span>)</h2>
                 <div class="d-flex gap-2">
-                  <a href="menu.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">
-                    <i class="bi bi-plus-lg me-1"></i>Chọn thêm món
+                  <a href="menu.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap">
+                    <i class="bi bi-plus-lg me-1"></i>Chọn thêm
                   </a>
-                  <button type="button" id="btnClearCart" class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                    <i class="bi bi-trash3 me-1"></i>Xóa hết giỏ
+                  <button type="button" id="btnClearCart" class="btn btn-sm btn-outline-danger rounded-pill px-3 text-nowrap">
+                    <i class="bi bi-trash3 me-1"></i>Xóa hết
                   </button>
                 </div>
               </div>
-              <div class="card-body p-0">
-                <div class="table-responsive">
-                  <table class="table align-middle mb-0">
-                    <thead class="table-light small text-muted">
-                      <tr>
-                        <th class="ps-4">Món &amp; ghi chú riêng</th>
-                        <th class="text-center" style="width: 145px;">Số lượng</th>
-                        <th class="text-end" style="width: 130px;">Thành tiền</th>
-                        <th class="pe-3 text-end" style="width: 55px;"></th>
-                      </tr>
-                    </thead>
-                    <tbody id="cartTableBody"></tbody>
-                  </table>
-                </div>
-              </div>
+              <div class="card-body p-0" id="cartTableBody"></div>
             </div>
           </div>
 
           <div class="col-lg-4">
-            <div class="card border-0 shadow-sm rounded-4 sticky-lg-top" style="top: 96px;">
-              <div class="card-body p-4">
-                <h2 class="h5 font-serif fw-bold text-cobalt mb-3">Thông tin gọi món</h2>
-                <form id="placeOrderForm" class="needs-validation" novalidate>
-                  <div class="mb-3">
-                    <label class="form-label small fw-semibold d-block">Hình thức phục vụ</label>
-                    <div class="btn-group w-100" role="group" aria-label="Chọn hình thức dùng">
+            <div class="marble-plaque sticky-lg-top p-4" style="top: 96px;">
+              <h2 class="h5 font-serif fw-bold text-cobalt mb-3">Thông tin gọi món</h2>
+              <form id="placeOrderForm" class="needs-validation" novalidate>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold d-block">Hình thức phục vụ</label>
+                  <div class="row g-2" role="group" aria-label="Chọn hình thức dùng">
+                    <div class="col-6">
                       <input type="radio" class="btn-check" name="orderType" id="orderTypeDineIn" value="dine-in" checked>
-                      <label class="btn btn-outline-primary" for="orderTypeDineIn">
-                        <i class="bi bi-shop me-1"></i>Dùng tại bàn
+                      <label class="btn btn-outline-primary w-100 text-nowrap" for="orderTypeDineIn">
+                        <i class="bi bi-shop me-1"></i>Tại bàn
                       </label>
+                    </div>
+                    <div class="col-6">
                       <input type="radio" class="btn-check" name="orderType" id="orderTypeTakeaway" value="takeaway">
-                      <label class="btn btn-outline-primary" for="orderTypeTakeaway">
+                      <label class="btn btn-outline-primary w-100 text-nowrap" for="orderTypeTakeaway">
                         <i class="bi bi-bag-check me-1"></i>Mang đi
                       </label>
                     </div>
                   </div>
+                </div>
 
-                  <div id="dineInTableBox" class="mb-3">
-                    <label for="orderTableSelect" class="form-label small fw-semibold">Chọn bàn đang ngồi / bàn đã đặt</label>
-                    <select id="orderTableSelect" class="form-select">
-                      <option value="">-- Chọn số bàn --</option>
-                    </select>
-                    <div class="invalid-feedback">Vui lòng chọn bàn để nhân viên bưng món ra đúng chỗ.</div>
-                    <div id="myBookingHint" class="form-text small text-olive"></div>
+                <div id="dineInTableBox" class="mb-3">
+                  <label for="orderTableSelect" class="form-label small fw-semibold">Chọn bàn đang ngồi / bàn đã đặt</label>
+                  <select id="orderTableSelect" class="form-select">
+                    <option value="">-- Chọn số bàn --</option>
+                  </select>
+                  <div class="invalid-feedback">Vui lòng chọn bàn để nhân viên bưng món ra đúng chỗ.</div>
+                  <div id="myBookingHint" class="form-text small text-olive"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="orderGeneralNote" class="form-label small fw-semibold">Lời dặn chung cho cả đơn</label>
+                  <textarea id="orderGeneralNote" class="form-control" rows="2" maxlength="200" placeholder="Ví dụ: Mang bánh ra cùng lúc với cà phê giúp mình..."></textarea>
+                </div>
+
+                <div class="p-3 rounded-3 bg-plaster mb-3">
+                  <div class="d-flex justify-content-between small text-muted mb-2">
+                    <span>Số lượng món:</span>
+                    <span id="summaryItemCount" class="num-text">0 món</span>
                   </div>
-
-                  <div class="mb-3">
-                    <label for="orderGeneralNote" class="form-label small fw-semibold">Lời dặn chung cho cả đơn</label>
-                    <textarea id="orderGeneralNote" class="form-control" rows="2" maxlength="200" placeholder="Ví dụ: Mang bánh ra cùng lúc với cà phê giúp mình..."></textarea>
+                  <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <span class="fw-semibold">Tạm tính:</span>
+                    <span id="summarySubtotal" class="fs-4 stat-number text-terracotta text-nowrap">0 ₫</span>
                   </div>
-
-                  <div class="p-3 rounded-3 bg-plaster mb-3">
-                    <div class="d-flex justify-content-between small text-muted mb-2">
-                      <span>Số lượng món:</span>
-                      <span id="summaryItemCount" class="num-text">0 món</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-                      <span class="fw-semibold">Tạm tính:</span>
-                      <span id="summarySubtotal" class="fs-4 stat-number text-terracotta">0 ₫</span>
-                    </div>
-                    <div class="small text-muted mt-2">
-                      Thuế VAT hoặc ưu đãi giảm giá (nếu có) sẽ được quầy thu ngân tính lúc thanh toán.
-                    </div>
+                  <div class="small text-muted mt-2">
+                    Thuế VAT hoặc ưu đãi giảm giá (nếu có) sẽ được quầy thu ngân tính lúc thanh toán.
                   </div>
+                </div>
 
-                  <button type="submit" class="btn btn-terracotta w-100 rounded-pill py-2 fw-semibold mb-2">
-                    <i class="bi bi-send-check me-2"></i>Gửi đơn tới quầy pha chế
-                  </button>
-                  <button type="button" id="btnPreviewShopQr" class="btn btn-sm btn-outline-primary w-100 rounded-pill py-2 text-nowrap">
-                    <i class="bi bi-qr-code-scan me-1"></i>Xem mã QR chuyển khoản của quán
-                  </button>
-                </form>
-              </div>
+                <button type="submit" class="btn btn-terracotta w-100 rounded-pill py-2 fw-semibold mb-2 text-nowrap">
+                  <i class="bi bi-send-check me-2"></i>Gửi đơn tới quầy pha chế
+                </button>
+                <button type="button" id="btnPreviewShopQr" class="btn btn-sm btn-outline-primary w-100 rounded-pill py-2 text-nowrap">
+                  <i class="bi bi-qr-code-scan me-1"></i>Xem mã QR chuyển khoản của quán
+                </button>
+              </form>
             </div>
           </div>
         </div>

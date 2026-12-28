@@ -1,15 +1,20 @@
 (function (ns) {
+  const MY_PAGE_SIZE = 4;
   let orderFilter = "all";
+  let orderSort = "date-desc";
+  let orderPage = 1;
+  let bookingSort = "created-desc";
+  let bookingPage = 1;
 
   function buildOrderStepBar(status) {
     if (status === "cancelled") {
       return `<div class="small text-danger fw-medium"><i class="bi bi-x-octagon me-1"></i>Đơn này đã được hủy.</div>`;
     }
     const steps = [
-      { key: "pending", label: "Chờ xác nhận" },
-      { key: "preparing", label: "Đang pha chế" },
-      { key: "served", label: "Đã phục vụ" },
-      { key: "paid", label: "Đã thanh toán" }
+      { key: "pending", roman: "I", label: "Chờ xác nhận" },
+      { key: "preparing", roman: "II", label: "Đang pha chế" },
+      { key: "served", roman: "III", label: "Đã phục vụ" },
+      { key: "paid", roman: "IV", label: "Đã thanh toán" }
     ];
     const currentIndex = steps.findIndex(function (s) { return s.key === status; });
     return `
@@ -22,9 +27,9 @@
               : reached
               ? "badge rounded-pill bg-olive text-white px-3 py-2"
               : "badge rounded-pill bg-plaster text-muted border px-3 py-2";
-            return `<span class="${cls} fw-medium">${idx + 1}. ${step.label}</span>`;
+            return `<span class="${cls} fw-medium text-nowrap"><span class="roman-numeral me-1">${step.roman}.</span>${step.label}</span>`;
           })
-          .join('<i class="bi bi-chevron-right text-muted small"></i>')}
+          .join('<i class="bi bi-chevron-right text-muted small d-none d-sm-inline"></i>')}
       </div>
     `;
   }
@@ -50,6 +55,16 @@
       return orderFilter === "all" || o.status === orderFilter;
     });
 
+    visible.sort(function (a, b) {
+      if (orderSort === "date-asc") return new Date(a.createdAt) - new Date(b.createdAt);
+      if (orderSort === "total-desc") return (Number(b.subtotal) || 0) - (Number(a.subtotal) || 0);
+      if (orderSort === "total-asc") return (Number(a.subtotal) || 0) - (Number(b.subtotal) || 0);
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+
+    const pagHost = document.getElementById("myOrdersPagination");
+    const infoEl = document.getElementById("myOrdersPageInfo");
+
     if (!visible.length) {
       listHost.innerHTML = `
         <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
@@ -59,18 +74,31 @@
           <div><a href="menu.html" class="btn btn-outline-primary rounded-pill px-4">Xem thực đơn</a></div>
         </div>
       `;
+      if (infoEl) infoEl.textContent = "";
+      if (pagHost) pagHost.innerHTML = "";
       return;
+    }
+
+    const sliced = ns.ui.paginateSlice(visible, orderPage, MY_PAGE_SIZE);
+    orderPage = sliced.currentPage;
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> đơn`;
+    }
+    if (pagHost) {
+      pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-my-ord-page");
     }
 
     const esc = ns.storage.escapeHtml;
     const invoices = ns.storage.getInvoices();
+    const feedbacks = ns.storage.getFeedbacks();
 
-    listHost.innerHTML = visible
+    listHost.innerHTML = sliced.pageItems
       .map(function (order) {
         const meta = ns.ORDER_STATUS_META[order.status] || { label: order.status, badge: "secondary" };
         const matchedInvoice = order.status === "paid"
           ? invoices.find(function (inv) { return inv.orderId === order.id; })
           : null;
+        const existingFeedback = feedbacks.find(function (f) { return f.orderId === order.id; });
         const placeLabel = order.orderType === "dine-in"
           ? `<i class="bi bi-shop me-1 text-cobalt"></i>Dùng tại quán • <strong>${esc(order.tableName)}</strong>`
           : `<i class="bi bi-bag me-1 text-terracotta"></i>Mang đi`;
@@ -118,6 +146,17 @@
 
               <div class="d-flex flex-wrap justify-content-end gap-2">
                 ${
+                  ["served", "paid"].includes(order.status)
+                    ? existingFeedback
+                      ? `<span class="badge bg-sand-subtle text-cobalt rounded-pill px-3 py-2 fw-medium d-inline-flex align-items-center gap-1"><i class="bi bi-star-fill text-warning"></i>Đã đánh giá ${existingFeedback.rating}/5</span>`
+                      : `
+                        <button type="button" class="btn btn-sm btn-outline-terracotta rounded-pill px-3 text-nowrap" data-rate-order="${esc(order.id)}">
+                          <i class="bi bi-star me-1"></i>Gửi đánh giá
+                        </button>
+                      `
+                    : ""
+                }
+                ${
                   ["pending", "preparing", "served"].includes(order.status)
                     ? `
                       <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-open-order-qr="${esc(order.id)}">
@@ -162,12 +201,22 @@
 
     const myBookings = ns.storage
       .getBookings()
-      .filter(function (b) { return b.userId === user.userId; })
-      .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+      .filter(function (b) { return b.userId === user.userId; });
+
+    myBookings.sort(function (a, b) {
+      if (bookingSort === "created-asc") return new Date(a.createdAt) - new Date(b.createdAt);
+      if (bookingSort === "slot-asc") {
+        return ns.storage.parseDateAndTime(a.date, a.time) - ns.storage.parseDateAndTime(b.date, b.time);
+      }
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
 
     if (countBadge) {
       countBadge.textContent = String(myBookings.length);
     }
+
+    const pagHost = document.getElementById("myBookingsPagination");
+    const infoEl = document.getElementById("myBookingsPageInfo");
 
     if (!myBookings.length) {
       listHost.innerHTML = `
@@ -180,11 +229,22 @@
           </div>
         </div>
       `;
+      if (infoEl) infoEl.textContent = "";
+      if (pagHost) pagHost.innerHTML = "";
       return;
     }
 
+    const sliced = ns.ui.paginateSlice(myBookings, bookingPage, MY_PAGE_SIZE);
+    bookingPage = sliced.currentPage;
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> lịch đặt bàn`;
+    }
+    if (pagHost) {
+      pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-my-bk-page");
+    }
+
     const esc = ns.storage.escapeHtml;
-    listHost.innerHTML = myBookings
+    listHost.innerHTML = sliced.pageItems
       .map(function (bk) {
         const meta = ns.BOOKING_STATUS_META[bk.status] || { label: bk.status, badge: "secondary" };
         return `
@@ -245,16 +305,73 @@
         const btn = event.target.closest("[data-order-filter]");
         if (!btn) return;
         orderFilter = btn.getAttribute("data-order-filter");
+        orderPage = 1;
         filterHost.querySelectorAll("[data-order-filter]").forEach(function (b) {
           const active = b.getAttribute("data-order-filter") === orderFilter;
-          b.className = `btn btn-sm rounded-pill px-3 ${active ? "btn-primary" : "btn-outline-primary"}`;
+          b.className = `btn btn-sm rounded-pill px-3 text-nowrap ${active ? "btn-primary" : "btn-outline-primary"}`;
         });
         renderMyOrders();
       });
     }
 
+    const ordSortSel = document.getElementById("myOrdersSortSelect");
+    if (ordSortSel) {
+      ordSortSel.addEventListener("change", function () {
+        orderSort = this.value;
+        orderPage = 1;
+        renderMyOrders();
+      });
+    }
+
+    const ordPagEl = document.getElementById("myOrdersPagination");
+    if (ordPagEl) {
+      ordPagEl.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-my-ord-page]");
+        if (!btn) return;
+        const p = parseInt(btn.getAttribute("data-my-ord-page"), 10);
+        if (!Number.isNaN(p) && p >= 1) {
+          orderPage = p;
+          renderMyOrders();
+        }
+      });
+    }
+
+    const bkSortSel = document.getElementById("myBookingsSortSelect");
+    if (bkSortSel) {
+      bkSortSel.addEventListener("change", function () {
+        bookingSort = this.value;
+        bookingPage = 1;
+        renderMyBookings();
+      });
+    }
+
+    const bkPagEl = document.getElementById("myBookingsPagination");
+    if (bkPagEl) {
+      bkPagEl.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-my-bk-page]");
+        if (!btn) return;
+        const p = parseInt(btn.getAttribute("data-my-bk-page"), 10);
+        if (!Number.isNaN(p) && p >= 1) {
+          bookingPage = p;
+          renderMyBookings();
+        }
+      });
+    }
+
     if (ordersHost) {
       ordersHost.addEventListener("click", async function (event) {
+        const rateBtn = event.target.closest("[data-rate-order]");
+        if (rateBtn) {
+          const ordId = rateBtn.getAttribute("data-rate-order");
+          const ord = ns.storage.getOrders().find(function (o) { return o.id === ordId; });
+          if (ord) {
+            ns.ui.openOrderFeedbackModal(ord, function () {
+              renderMyOrders();
+            });
+          }
+          return;
+        }
+
         const qrBtn = event.target.closest("[data-open-order-qr]");
         if (qrBtn) {
           const ordId = qrBtn.getAttribute("data-open-order-qr");

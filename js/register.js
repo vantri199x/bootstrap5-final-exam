@@ -80,5 +80,16 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     bindRegisterForm();
+    const toggleBtn = document.getElementById("toggleRegPwdBtn");
+    const pwdInput = document.getElementById("regPassword");
+    const confirmInput = document.getElementById("regConfirmPassword");
+    if (toggleBtn && pwdInput && confirmInput) {
+      toggleBtn.addEventListener("click", function () {
+        const showing = pwdInput.type === "text";
+        pwdInput.type = showing ? "password" : "text";
+        confirmInput.type = showing ? "password" : "text";
+        toggleBtn.innerHTML = `<i class="bi ${showing ? "bi-eye" : "bi-eye-slash"}"></i>`;
+      });
+    }
   });
 })(window.Portico);

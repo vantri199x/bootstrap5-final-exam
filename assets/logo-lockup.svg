@@ -16,7 +16,6 @@
     </radialGradient>
   </defs>
 
-  <!-- Portico emblem -->
   <g transform="translate(5 5) scale(0.75)">
     <rect x="4" y="4" width="152" height="152" rx="28" fill="#faf7f2"/>
     <rect x="9.5" y="9.5" width="141" height="141" rx="23" fill="none" stroke="#dfc9a6" stroke-width="2"/>
@@ -44,7 +43,6 @@
     <rect x="18" y="130" width="124" height="3" rx="1.5" fill="#c8963e"/>
   </g>
 
-  <!-- Wordmark -->
   <text x="140" y="65" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#1b4d89">Caffè Portico</text>
   <line x1="142" y1="79" x2="458" y2="79" stroke="#dfc9a6" stroke-width="2"/>
   <path d="M142 79 L148 74 L154 79 L148 84 Z" fill="#c65d3b"/>

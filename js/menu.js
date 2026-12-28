@@ -32,6 +32,8 @@
       list.sort(function (a, b) { return b.price - a.price; });
     } else if (state.sort === "name-asc") {
       list.sort(function (a, b) { return a.name.localeCompare(b.name, "vi"); });
+    } else if (state.sort === "name-desc") {
+      list.sort(function (a, b) { return b.name.localeCompare(a.name, "vi"); });
     } else {
       list.sort(function (a, b) {
         return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
@@ -83,10 +85,8 @@
     }
 
     const filtered = getFilteredProducts();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    if (state.page > totalPages) {
-      state.page = totalPages;
-    }
+    const sliced = ns.ui.paginateSlice(filtered, state.page, PAGE_SIZE);
+    state.page = sliced.currentPage;
 
     const hasCustomFilter =
       state.category !== "all" ||
@@ -98,7 +98,9 @@
     }
 
     if (summary) {
-      summary.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${filtered.length}</strong> món phù hợp`;
+      summary.innerHTML = filtered.length
+        ? `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> món phù hợp`
+        : `Hiển thị <strong class="num-text text-cobalt">0</strong> món phù hợp`;
     }
 
     const esc = ns.storage.escapeHtml;
@@ -127,8 +129,7 @@
       return;
     }
 
-    const startIdx = (state.page - 1) * PAGE_SIZE;
-    const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+    const pageItems = sliced.pageItems;
 
     grid.innerHTML = pageItems
       .map(function (product) {
@@ -184,29 +185,7 @@
 
     ns.ui.applyImageFallbacks(grid);
 
-    if (totalPages <= 1) {
-      pagination.innerHTML = "";
-      return;
-    }
-
-    let pagesHtml = `
-      <li class="page-item ${state.page === 1 ? "disabled" : ""}">
-        <button class="page-link" type="button" data-menu-page="${state.page - 1}">Trước</button>
-      </li>
-    `;
-    for (let p = 1; p <= totalPages; p += 1) {
-      pagesHtml += `
-        <li class="page-item ${state.page === p ? "active" : ""}">
-          <button class="page-link num-text" type="button" data-menu-page="${p}">${p}</button>
-        </li>
-      `;
-    }
-    pagesHtml += `
-      <li class="page-item ${state.page === totalPages ? "disabled" : ""}">
-        <button class="page-link" type="button" data-menu-page="${state.page + 1}">Sau</button>
-      </li>
-    `;
-    pagination.innerHTML = pagesHtml;
+    pagination.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-menu-page");
   }
 
   function resetFilters() {
@@ -300,6 +279,7 @@
         if (quickBtn) {
           const result = ns.storage.addToCart(quickBtn.getAttribute("data-quick-add"), 1, "");
           if (result.ok) {
+            ns.ui.flashButtonSuccess(quickBtn, "Đã chọn");
             ns.ui.showToast(`Đã thêm "${result.product.name}" vào giỏ món.`, "success");
           } else {
             ns.ui.showToast(result.message, "warning");

@@ -1,5 +1,7 @@
 (function (ns) {
-  const INVOICE_PAGE_SIZE = 8;
+  const INVOICE_PAGE_SIZE = 6;
+  const PRODUCT_PAGE_SIZE = 6;
+  const FEEDBACK_PAGE_SIZE = 4;
 
   const state = {
     revPeriod: "month",
@@ -8,10 +10,16 @@
     invSearch: "",
     invDate: "",
     invStaff: "all",
+    invSort: "date-desc",
     invPage: 1,
     prodSearch: "",
     prodCategory: "all",
-    prodStatus: "all"
+    prodStatus: "all",
+    prodSort: "newest",
+    prodPage: 1,
+    fbFilter: "all",
+    fbSort: "date-desc",
+    fbPage: 1
   };
 
   function startOfDay(date) {
@@ -306,28 +314,37 @@
           return false;
         }
         return true;
-      })
-      .sort(function (a, b) { return new Date(b.paidAt) - new Date(a.paidAt); });
+      });
 
-    const totalPages = Math.max(1, Math.ceil(filtered.length / INVOICE_PAGE_SIZE));
-    if (state.invPage > totalPages) {
-      state.invPage = totalPages;
-    }
+    filtered.sort(function (a, b) {
+      if (state.invSort === "date-asc") return new Date(a.paidAt) - new Date(b.paidAt);
+      if (state.invSort === "total-desc") return (Number(b.totalAmount) || 0) - (Number(a.totalAmount) || 0);
+      if (state.invSort === "total-asc") return (Number(a.totalAmount) || 0) - (Number(b.totalAmount) || 0);
+      if (state.invSort === "code-asc") return a.id.localeCompare(b.id, "vi");
+      if (state.invSort === "code-desc") return b.id.localeCompare(a.id, "vi");
+      return new Date(b.paidAt) - new Date(a.paidAt);
+    });
+
+    const sliced = ns.ui.paginateSlice(filtered, state.invPage, INVOICE_PAGE_SIZE);
+    state.invPage = sliced.currentPage;
 
     const tbody = document.getElementById("adminInvoicesTableBody");
     const pagHost = document.getElementById("adminInvoicesPagination");
+    const infoEl = document.getElementById("adminInvoicesPageInfo");
     const esc = ns.storage.escapeHtml;
 
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Không tìm thấy hóa đơn nào khớp điều kiện tra cứu.</td></tr>`;
+      if (infoEl) infoEl.textContent = "Hiển thị 0 hóa đơn";
       pagHost.innerHTML = "";
       return;
     }
 
-    const start = (state.invPage - 1) * INVOICE_PAGE_SIZE;
-    const pageList = filtered.slice(start, start + INVOICE_PAGE_SIZE);
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> hóa đơn`;
+    }
 
-    tbody.innerHTML = pageList
+    tbody.innerHTML = sliced.pageItems
       .map(function (inv) {
         const isTransfer = inv.paymentMethod === "transfer";
         const placeText = inv.orderType === "dine-in" ? inv.tableName : "Mang đi";
@@ -364,29 +381,7 @@
       })
       .join("");
 
-    if (totalPages <= 1) {
-      pagHost.innerHTML = "";
-      return;
-    }
-
-    let pagHtml = `
-      <li class="page-item ${state.invPage === 1 ? "disabled" : ""}">
-        <button type="button" class="page-link" data-inv-page="${state.invPage - 1}">Trước</button>
-      </li>
-    `;
-    for (let p = 1; p <= totalPages; p += 1) {
-      pagHtml += `
-        <li class="page-item ${state.invPage === p ? "active" : ""}">
-          <button type="button" class="page-link num-text" data-inv-page="${p}">${p}</button>
-        </li>
-      `;
-    }
-    pagHtml += `
-      <li class="page-item ${state.invPage === totalPages ? "disabled" : ""}">
-        <button type="button" class="page-link" data-inv-page="${state.invPage + 1}">Sau</button>
-      </li>
-    `;
-    pagHost.innerHTML = pagHtml;
+    pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-inv-page");
   }
 
   function populateProductCategorySelects() {
@@ -424,15 +419,45 @@
       return true;
     });
 
+    if (state.prodSort === "oldest") {
+      filtered.reverse();
+    } else if (state.prodSort === "price-asc") {
+      filtered.sort(function (a, b) { return a.price - b.price; });
+    } else if (state.prodSort === "price-desc") {
+      filtered.sort(function (a, b) { return b.price - a.price; });
+    } else if (state.prodSort === "name-asc") {
+      filtered.sort(function (a, b) { return a.name.localeCompare(b.name, "vi"); });
+    } else if (state.prodSort === "name-desc") {
+      filtered.sort(function (a, b) { return b.name.localeCompare(a.name, "vi"); });
+    } else if (state.prodSort === "cat-asc") {
+      filtered.sort(function (a, b) { return a.category.localeCompare(b.category, "vi"); });
+    } else if (state.prodSort === "status-asc") {
+      filtered.sort(function (a, b) { return Number(Boolean(b.available)) - Number(Boolean(a.available)); });
+    }
+
+    const sliced = ns.ui.paginateSlice(filtered, state.prodPage, PRODUCT_PAGE_SIZE);
+    state.prodPage = sliced.currentPage;
+
     const tbody = document.getElementById("adminProductsTableBody");
+    const pagHost = document.getElementById("adminProductsPagination");
+    const infoEl = document.getElementById("adminProductsPageInfo");
     const esc = ns.storage.escapeHtml;
 
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Không có món nào khớp bộ lọc hiện tại.</td></tr>`;
+      if (infoEl) infoEl.textContent = "Hiển thị 0 món";
+      if (pagHost) pagHost.innerHTML = "";
       return;
     }
 
-    tbody.innerHTML = filtered
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> món`;
+    }
+    if (pagHost) {
+      pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-prod-page");
+    }
+
+    tbody.innerHTML = sliced.pageItems
       .map(function (p) {
         return `
           <tr>
@@ -481,6 +506,119 @@
       .join("");
 
     ns.ui.applyImageFallbacks(tbody);
+  }
+
+  function renderAdminFeedbacks() {
+    const all = ns.storage.getFeedbacks();
+    const badgeEl = document.getElementById("adminFeedbacksBadge");
+    const metaEl = document.getElementById("adminFbSummaryMeta");
+    const host = document.getElementById("adminFeedbacksListHost");
+    if (!host) return;
+
+    const unrepliedCount = all.filter(function (f) { return !f.replyText; }).length;
+    if (badgeEl) badgeEl.textContent = String(all.length);
+    if (metaEl) {
+      const avg = all.length
+        ? (all.reduce(function (s, f) { return s + (Number(f.rating) || 5); }, 0) / all.length).toFixed(1)
+        : "5.0";
+      metaEl.innerHTML = `Điểm TB: <strong class="num-text text-cobalt">${avg}/5</strong> • <strong class="num-text text-terracotta">${unrepliedCount}</strong> góp ý chờ trả lời`;
+    }
+
+    const filtered = all.filter(function (f) {
+      if (state.fbFilter === "unreplied") return !f.replyText;
+      if (state.fbFilter === "replied") return Boolean(f.replyText);
+      if (state.fbFilter === "hidden") return f.visible === false;
+      return true;
+    });
+
+    filtered.sort(function (a, b) {
+      if (state.fbSort === "date-asc") return new Date(a.createdAt) - new Date(b.createdAt);
+      if (state.fbSort === "rating-desc") return (Number(b.rating) || 0) - (Number(a.rating) || 0);
+      if (state.fbSort === "rating-asc") return (Number(a.rating) || 0) - (Number(b.rating) || 0);
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+
+    const sliced = ns.ui.paginateSlice(filtered, state.fbPage, FEEDBACK_PAGE_SIZE);
+    state.fbPage = sliced.currentPage;
+    const pagHost = document.getElementById("adminFeedbacksPagination");
+    const infoEl = document.getElementById("adminFeedbacksPageInfo");
+
+    if (!filtered.length) {
+      host.innerHTML = `
+        <div class="col-12">
+          <div class="card border-0 shadow-sm rounded-4 p-4 text-center text-muted small">
+            Không có phản hồi nào trong nhóm đang lọc.
+          </div>
+        </div>
+      `;
+      if (infoEl) infoEl.textContent = "Hiển thị 0 phản hồi";
+      if (pagHost) pagHost.innerHTML = "";
+      return;
+    }
+
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> phản hồi`;
+    }
+    if (pagHost) {
+      pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-fb-page");
+    }
+
+    const esc = ns.storage.escapeHtml;
+    host.innerHTML = sliced.pageItems.map(function (fb) {
+      const isVisible = fb.visible !== false;
+      return `
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    ${ns.ui.renderStarsHtml(fb.rating)}
+                    <span class="dish-category-tag">${esc(fb.topic || "Góp ý")}</span>
+                    ${fb.orderId ? `<span class="badge bg-sand-subtle text-cobalt rounded-pill num-text">${esc(fb.orderId)}</span>` : ""}
+                  </div>
+                  <div class="fw-bold text-cobalt">
+                    ${esc(fb.senderName)}
+                    ${fb.phone ? `<span class="small fw-normal text-muted num-text ms-1">(${esc(fb.phone)})</span>` : ""}
+                  </div>
+                </div>
+                <div class="text-end">
+                  <span class="badge rounded-pill ${isVisible ? "bg-olive" : "bg-secondary"} fw-medium">
+                    ${isVisible ? "Đang hiển thị" : "Đang ẩn"}
+                  </span>
+                  <div class="small text-muted num-text mt-1">${ns.storage.formatDateTimeVN(fb.createdAt)}</div>
+                </div>
+              </div>
+
+              <p class="small text-dark bg-plaster rounded-3 p-3 mb-3 flex-grow-1">${esc(fb.content)}</p>
+
+              ${
+                fb.replyText
+                  ? `
+                    <div class="p-2 px-3 rounded-3 border-start border-3 border-primary bg-light small mb-3">
+                      <div class="fw-semibold text-cobalt">Phản hồi của quán (${esc(fb.repliedBy || "Quản lý")}):</div>
+                      <div class="text-muted">${esc(fb.replyText)}</div>
+                    </div>
+                  `
+                  : ""
+              }
+
+              <div class="d-flex flex-wrap justify-content-end gap-2 pt-2 border-top">
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-reply-fb="${esc(fb.id)}">
+                  <i class="bi bi-reply me-1"></i>${fb.replyText ? "Sửa trả lời" : "Trả lời khách"}
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 text-nowrap" data-toggle-fb="${esc(fb.id)}">
+                  <i class="bi ${isVisible ? "bi-eye-slash" : "bi-eye"} me-1"></i>${isVisible ? "Ẩn" : "Hiện"}
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 text-nowrap" data-del-fb="${esc(fb.id)}">
+                  <i class="bi bi-trash3 me-1"></i>Xóa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
   function updateModalImagePreview(rawUrl) {
@@ -584,14 +722,41 @@
       renderInvoiceHistory();
     });
 
+    document.getElementById("invFilterSort").addEventListener("change", function () {
+      state.invSort = this.value;
+      state.invPage = 1;
+      renderInvoiceHistory();
+    });
+
+    document.querySelectorAll("[data-inv-th-sort]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        const col = th.getAttribute("data-inv-th-sort");
+        if (col === "date") {
+          state.invSort = state.invSort === "date-desc" ? "date-asc" : "date-desc";
+        } else if (col === "total") {
+          state.invSort = state.invSort === "total-desc" ? "total-asc" : "total-desc";
+        } else if (col === "code") {
+          state.invSort = state.invSort === "code-asc" ? "code-desc" : "code-asc";
+        }
+        const sel = document.getElementById("invFilterSort");
+        if (sel && Array.from(sel.options).some(function (o) { return o.value === state.invSort; })) {
+          sel.value = state.invSort;
+        }
+        state.invPage = 1;
+        renderInvoiceHistory();
+      });
+    });
+
     document.getElementById("btnResetInvoiceFilter").addEventListener("click", function () {
       state.invSearch = "";
       state.invDate = "";
       state.invStaff = "all";
+      state.invSort = "date-desc";
       state.invPage = 1;
       document.getElementById("invFilterCode").value = "";
       document.getElementById("invFilterDate").value = "";
       document.getElementById("invFilterStaff").value = "all";
+      document.getElementById("invFilterSort").value = "date-desc";
       renderInvoiceHistory();
     });
 
@@ -621,17 +786,57 @@
 
     document.getElementById("prodAdminSearch").addEventListener("input", function () {
       state.prodSearch = this.value;
+      state.prodPage = 1;
       renderProductsTable();
     });
 
     document.getElementById("prodAdminCategory").addEventListener("change", function () {
       state.prodCategory = this.value;
+      state.prodPage = 1;
       renderProductsTable();
     });
 
     document.getElementById("prodAdminStatus").addEventListener("change", function () {
       state.prodStatus = this.value;
+      state.prodPage = 1;
       renderProductsTable();
+    });
+
+    document.getElementById("prodAdminSort").addEventListener("change", function () {
+      state.prodSort = this.value;
+      state.prodPage = 1;
+      renderProductsTable();
+    });
+
+    document.querySelectorAll("[data-prod-th-sort]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        const col = th.getAttribute("data-prod-th-sort");
+        if (col === "name") {
+          state.prodSort = state.prodSort === "name-asc" ? "name-desc" : "name-asc";
+        } else if (col === "price") {
+          state.prodSort = state.prodSort === "price-asc" ? "price-desc" : "price-asc";
+        } else if (col === "category") {
+          state.prodSort = "cat-asc";
+        } else if (col === "status") {
+          state.prodSort = "status-asc";
+        }
+        const sel = document.getElementById("prodAdminSort");
+        if (sel && Array.from(sel.options).some(function (o) { return o.value === state.prodSort; })) {
+          sel.value = state.prodSort;
+        }
+        state.prodPage = 1;
+        renderProductsTable();
+      });
+    });
+
+    document.getElementById("adminProductsPagination").addEventListener("click", function (event) {
+      const btn = event.target.closest("[data-prod-page]");
+      if (!btn) return;
+      const p = parseInt(btn.getAttribute("data-prod-page"), 10);
+      if (!Number.isNaN(p) && p >= 1) {
+        state.prodPage = p;
+        renderProductsTable();
+      }
     });
 
     document.getElementById("btnOpenCreateProduct").addEventListener("click", function () {
@@ -756,6 +961,119 @@
       window.bootstrap.Modal.getOrCreateInstance(document.getElementById("adminProductModal")).hide();
       renderProductsTable();
     });
+
+    const fbSortEl = document.getElementById("adminFbSort");
+    if (fbSortEl) {
+      fbSortEl.addEventListener("change", function () {
+        state.fbSort = this.value;
+        state.fbPage = 1;
+        renderAdminFeedbacks();
+      });
+    }
+
+    const fbPagEl = document.getElementById("adminFeedbacksPagination");
+    if (fbPagEl) {
+      fbPagEl.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-fb-page]");
+        if (!btn) return;
+        const p = parseInt(btn.getAttribute("data-fb-page"), 10);
+        if (!Number.isNaN(p) && p >= 1) {
+          state.fbPage = p;
+          renderAdminFeedbacks();
+        }
+      });
+    }
+
+    const fbFilterGroup = document.getElementById("adminFbFilterGroup");
+    if (fbFilterGroup) {
+      fbFilterGroup.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-fb-filter]");
+        if (!btn) return;
+        state.fbFilter = btn.getAttribute("data-fb-filter");
+        state.fbPage = 1;
+        fbFilterGroup.querySelectorAll("[data-fb-filter]").forEach(function (b) {
+          b.className = `btn btn-sm rounded-pill px-3 text-nowrap ${b.getAttribute("data-fb-filter") === state.fbFilter ? "btn-primary" : "btn-outline-primary"}`;
+        });
+        renderAdminFeedbacks();
+      });
+    }
+
+    const fbListHost = document.getElementById("adminFeedbacksListHost");
+    if (fbListHost) {
+      fbListHost.addEventListener("click", async function (event) {
+        const replyBtn = event.target.closest("[data-reply-fb]");
+        if (replyBtn) {
+          const fbId = replyBtn.getAttribute("data-reply-fb");
+          const target = ns.storage.getFeedbacks().find(function (f) { return f.id === fbId; });
+          if (!target) return;
+          document.getElementById("replyFbId").value = target.id;
+          document.getElementById("replyFbSender").textContent = `${target.senderName} (${target.rating}/5 sao • ${target.topic})`;
+          document.getElementById("replyFbOriginalContent").textContent = `"${target.content}"`;
+          const ta = document.getElementById("replyFbTextarea");
+          ta.value = target.replyText || "";
+          ta.classList.remove("is-invalid");
+          window.bootstrap.Modal.getOrCreateInstance(document.getElementById("adminReplyFeedbackModal")).show();
+          return;
+        }
+
+        const toggleBtn = event.target.closest("[data-toggle-fb]");
+        if (toggleBtn) {
+          const fbId = toggleBtn.getAttribute("data-toggle-fb");
+          const list = ns.storage.getFeedbacks();
+          const target = list.find(function (f) { return f.id === fbId; });
+          if (target) {
+            target.visible = target.visible === false;
+            ns.storage.saveFeedbacks(list);
+            renderAdminFeedbacks();
+            ns.ui.showToast(target.visible ? "Đã cho hiển thị phản hồi trên Trang chủ." : "Đã ẩn phản hồi khỏi Trang chủ.", "primary");
+          }
+          return;
+        }
+
+        const delBtn = event.target.closest("[data-del-fb]");
+        if (delBtn) {
+          const fbId = delBtn.getAttribute("data-del-fb");
+          const ok = await ns.ui.confirmDialog({
+            title: "Xóa phản hồi khách hàng",
+            message: "Bạn có chắc muốn xóa hẳn phản hồi này khỏi hệ thống không?",
+            confirmText: "Xóa phản hồi",
+            confirmClass: "btn-danger"
+          });
+          if (!ok) return;
+          const remaining = ns.storage.getFeedbacks().filter(function (f) { return f.id !== fbId; });
+          ns.storage.saveFeedbacks(remaining);
+          renderAdminFeedbacks();
+          ns.ui.showToast("Đã xóa phản hồi.", "secondary");
+        }
+      });
+    }
+
+    const replyForm = document.getElementById("adminReplyFeedbackForm");
+    if (replyForm) {
+      replyForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const fbId = document.getElementById("replyFbId").value;
+        const ta = document.getElementById("replyFbTextarea");
+        const cleanReply = ta.value.trim();
+        if (cleanReply.length < 4) {
+          ta.classList.add("is-invalid");
+          return;
+        }
+        ta.classList.remove("is-invalid");
+        const list = ns.storage.getFeedbacks();
+        const target = list.find(function (f) { return f.id === fbId; });
+        const adminUser = ns.auth.getCurrentUser();
+        if (target) {
+          target.replyText = cleanReply;
+          target.repliedBy = adminUser ? adminUser.fullName : "Quản trị viên";
+          target.repliedAt = new Date().toISOString();
+          ns.storage.saveFeedbacks(list);
+        }
+        window.bootstrap.Modal.getOrCreateInstance(document.getElementById("adminReplyFeedbackModal")).hide();
+        renderAdminFeedbacks();
+        ns.ui.showToast("Đã lưu lời phản hồi tới khách hàng!", "success");
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -764,6 +1082,7 @@
     renderRevenueReport();
     renderInvoiceHistory();
     renderProductsTable();
+    renderAdminFeedbacks();
     bindAdminEvents();
   });
 })(window.Portico);

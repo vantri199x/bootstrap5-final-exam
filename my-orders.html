@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đơn &amp; lịch đặt bàn của tôi | Caffè Portico</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo-arch.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-arch.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
@@ -18,11 +19,12 @@
   <main>
     <section class="page-banner py-4">
       <div class="container">
-        <span class="badge bg-terracotta rounded-pill px-3 py-2 mb-2 fw-medium">Lịch sử cá nhân</span>
+        <span class="badge bg-terracotta rounded-pill px-3 py-2 mb-2 fw-medium"> Tabula · Lịch sử cá nhân</span>
         <h1 class="h2 fw-bold mb-1">Đơn nước &amp; lịch đặt bàn của bạn</h1>
-        <p class="mb-0 text-light text-opacity-75 small">Xem trạng thái pha chế, hóa đơn đã thanh toán hoặc hủy yêu cầu khi còn đang chờ quán xác nhận.</p>
+        <p class="mb-0 text-light text-opacity-75 small">Xem trạng thái pha chế, gửi đánh giá món nước hoặc hủy yêu cầu khi còn đang chờ quán xác nhận.</p>
       </div>
     </section>
+    <div class="greek-meander-band"></div>
 
     <section class="py-4 py-lg-5">
       <div class="container">
@@ -57,30 +59,57 @@
 
         <div class="tab-content">
           <div class="tab-pane fade show active" id="ordersTabPane" role="tabpanel">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <div class="nav nav-pills gap-2" id="myOrderStatusFilter">
-                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" data-order-filter="all">Tất cả</button>
-                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="pending">Chờ xác nhận</button>
-                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="preparing">Đang pha chế</button>
-                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="served">Đã phục vụ</button>
-                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="paid">Đã thanh toán</button>
-                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" data-order-filter="cancelled">Đã hủy</button>
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-3">
+              <div class="mobile-pill-scroll gap-2" id="myOrderStatusFilter">
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 text-nowrap" data-order-filter="all">Tất cả</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-order-filter="pending">Chờ xác nhận</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-order-filter="preparing">Đang pha chế</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-order-filter="served">Đã phục vụ</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-order-filter="paid">Đã thanh toán</button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-order-filter="cancelled">Đã hủy</button>
               </div>
-              <a href="menu.html" class="btn btn-sm btn-terracotta rounded-pill px-3">
-                <i class="bi bi-plus-circle me-1"></i>Gọi thêm đơn mới
-              </a>
+              <div class="d-flex align-items-center gap-2 align-self-start align-self-lg-auto">
+                <select id="myOrdersSortSelect" class="form-select form-select-sm" style="width: auto;" aria-label="Sắp xếp đơn gọi món">
+                  <option value="date-desc">Mới nhất trước</option>
+                  <option value="date-asc">Cũ nhất trước</option>
+                  <option value="total-desc">Giá trị: Cao → Thấp</option>
+                  <option value="total-asc">Giá trị: Thấp → Cao</option>
+                </select>
+                <a href="menu.html" class="btn btn-sm btn-terracotta rounded-pill px-3 text-nowrap">
+                  <i class="bi bi-plus-circle me-1"></i>Gọi thêm đơn
+                </a>
+              </div>
             </div>
             <div id="myOrdersListHost" class="d-grid gap-3"></div>
+            <div class="mt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+              <span class="small text-muted" id="myOrdersPageInfo"></span>
+              <nav aria-label="Phân trang đơn của tôi">
+                <ul class="pagination pagination-sm mb-0" id="myOrdersPagination"></ul>
+              </nav>
+            </div>
           </div>
 
           <div class="tab-pane fade" id="bookingsTabPane" role="tabpanel">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <span class="small text-muted">Bạn có thể hủy lịch hẹn khi trạng thái đang là <strong>Chờ xác nhận</strong>.</span>
-              <a href="booking.html" class="btn btn-sm btn-terracotta rounded-pill px-3">
-                <i class="bi bi-calendar-plus me-1"></i>Đặt bàn mới
-              </a>
+              <div class="d-flex align-items-center gap-2">
+                <select id="myBookingsSortSelect" class="form-select form-select-sm" style="width: auto;" aria-label="Sắp xếp lịch đặt bàn">
+                  <option value="created-desc">Mới tạo trước</option>
+                  <option value="created-asc">Cũ nhất trước</option>
+                  <option value="slot-asc">Ngày hẹn gần → xa</option>
+                </select>
+                <a href="booking.html" class="btn btn-sm btn-terracotta rounded-pill px-3 text-nowrap">
+                  <i class="bi bi-calendar-plus me-1"></i>Đặt bàn mới
+                </a>
+              </div>
             </div>
             <div id="myBookingsListHost" class="row g-3"></div>
+            <div class="mt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+              <span class="small text-muted" id="myBookingsPageInfo"></span>
+              <nav aria-label="Phân trang lịch đặt bàn của tôi">
+                <ul class="pagination pagination-sm mb-0" id="myBookingsPagination"></ul>
+              </nav>
+            </div>
           </div>
         </div>
       </div>

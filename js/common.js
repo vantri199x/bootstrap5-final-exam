@@ -128,8 +128,8 @@ window.Portico = window.Portico || {};
           <a class="navbar-brand d-flex align-items-center gap-2 me-2" href="index.html">
             <img src="assets/logo-arch.svg" alt="Caffè Portico" width="42" height="42">
             <div>
-              <span class="font-serif fw-bold fs-4 text-cobalt d-block lh-1">Caffè Portico</span>
-              <small class="text-muted" style="font-size: 0.7rem; letter-spacing: 0.04em;">Cà phê &amp; Bánh nướng</small>
+              <span class="brand-wordmark text-cobalt d-block lh-1">Caffè Portico</span>
+              <small class="brand-submark d-block mt-1">Ars Classica · Caffè</small>
             </div>
           </a>
           <button
@@ -271,13 +271,17 @@ window.Portico = window.Portico || {};
       return;
     }
     host.innerHTML = `
-      <footer class="portico-footer pt-5 pb-4 mt-5 no-print">
+      <div class="greek-meander-band mt-5 no-print"></div>
+      <footer class="portico-footer pt-5 pb-4 no-print">
         <div class="container">
           <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
             <div class="col-lg-4">
               <div class="d-flex align-items-center gap-2 mb-3">
                 <img src="assets/logo-arch.svg" alt="Caffè Portico" width="42" height="42">
-                <span class="font-serif fs-4 fw-bold text-white">Caffè Portico</span>
+                <div>
+                  <span class="brand-wordmark text-white d-block lh-1">Caffè Portico</span>
+                  <small class="text-warning" style="font-family: var(--font-greco-display); letter-spacing: 0.16em; font-size: 0.68rem;">PORTICUS · ARABICA · ARTISAN</small>
+                </div>
               </div>
               <p class="small text-light text-opacity-75 mb-3">
                 Quán cà phê nhỏ với hàng hiên vòm đá thoáng gió, phục vụ cà phê rang mới mỗi tuần, trà trái cây tươi và các món bánh Âu nướng sáng.
@@ -466,6 +470,7 @@ window.Portico = window.Portico || {};
 
   const PAYMENT_ACCOUNT = {
     qrImage: "assets/qr-payment.jpg",
+    qrInvoiceImage: "assets/qr-invoice.png",
     bankName: "Techcombank",
     accountNumber: "1907 7307 6910 12",
     accountHolder: "VU DUC VIET"
@@ -616,7 +621,7 @@ window.Portico = window.Portico || {};
             `
             : `
               <div class="text-center pt-2 mt-1 border-top">
-                <img src="${PAYMENT_ACCOUNT.qrImage}" alt="QR thanh toán" class="qr-payment-img-sm mb-1" data-fallback="space">
+                <img src="${PAYMENT_ACCOUNT.qrInvoiceImage}" alt="QR thanh toán Techcombank" class="qr-receipt-card-img mb-1" data-fallback="space">
                 <div class="small text-muted">${PAYMENT_ACCOUNT.bankName} • <span class="num-text">${PAYMENT_ACCOUNT.accountNumber}</span></div>
                 <div class="small fw-semibold">${PAYMENT_ACCOUNT.accountHolder}</div>
               </div>
@@ -695,6 +700,188 @@ window.Portico = window.Portico || {};
     instance.show();
   }
 
+  function buildPaginationHtml(currentPage, totalPages, attrName, hideWhenSingle) {
+    if (totalPages < 1 || (hideWhenSingle && totalPages <= 1)) {
+      return "";
+    }
+    const safeTotal = Math.max(1, totalPages);
+    const safeCurrent = Math.min(safeTotal, Math.max(1, currentPage));
+    const prevDisabled = safeCurrent <= 1;
+    const nextDisabled = safeCurrent >= safeTotal;
+    let html = `
+      <li class="page-item ${prevDisabled ? "disabled" : ""}">
+        <button class="page-link text-nowrap" type="button" ${attrName}="${safeCurrent - 1}" ${prevDisabled ? "disabled" : ""}>
+          <i class="bi bi-chevron-left" style="font-size: 0.75rem;"></i><span>Trước</span>
+        </button>
+      </li>
+    `;
+    for (let p = 1; p <= safeTotal; p += 1) {
+      html += `
+        <li class="page-item ${safeCurrent === p ? "active" : ""}">
+          <button class="page-link num-text" type="button" ${attrName}="${p}">${p}</button>
+        </li>
+      `;
+    }
+    html += `
+      <li class="page-item ${nextDisabled ? "disabled" : ""}">
+        <button class="page-link text-nowrap" type="button" ${attrName}="${safeCurrent + 1}" ${nextDisabled ? "disabled" : ""}>
+          <span>Sau</span><i class="bi bi-chevron-right" style="font-size: 0.75rem;"></i>
+        </button>
+      </li>
+    `;
+    return html;
+  }
+
+  function paginateSlice(items, page, pageSize) {
+    const totalItems = items.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    const currentPage = Math.min(totalPages, Math.max(1, parseInt(page, 10) || 1));
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = Math.min(totalItems, startIndex + pageSize);
+    return {
+      pageItems: items.slice(startIndex, endIndex),
+      currentPage: currentPage,
+      totalPages: totalPages,
+      totalItems: totalItems,
+      fromItem: totalItems === 0 ? 0 : startIndex + 1,
+      toItem: endIndex
+    };
+  }
+
+  function renderStarsHtml(rating) {
+    const score = Math.min(5, Math.max(1, Math.round(Number(rating) || 5)));
+    let html = "";
+    for (let i = 1; i <= 5; i += 1) {
+      html += `<i class="bi ${i <= score ? "bi-star-fill text-warning" : "bi-star text-muted opacity-50"}"></i>`;
+    }
+    return `<span class="d-inline-flex align-items-center gap-1">${html}</span>`;
+  }
+
+  function flashButtonSuccess(btn, label) {
+    if (!btn || btn.dataset.flashing === "1") {
+      return;
+    }
+    const originalHtml = btn.innerHTML;
+    btn.dataset.flashing = "1";
+    btn.classList.add("btn-added-feedback");
+    btn.innerHTML = `<i class="bi bi-check2 me-1"></i>${ns.storage.escapeHtml(label || "Đã chọn")}`;
+    setTimeout(function () {
+      btn.classList.remove("btn-added-feedback");
+      btn.innerHTML = originalHtml;
+      btn.dataset.flashing = "0";
+    }, 850);
+  }
+
+  function openOrderFeedbackModal(order, onSubmitted) {
+    if (!order) return;
+    const user = ns.auth.getCurrentUser();
+    let modalEl = document.getElementById("porticoOrderFeedbackModal");
+    if (!modalEl) {
+      modalEl = document.createElement("div");
+      modalEl.className = "modal fade no-print";
+      modalEl.id = "porticoOrderFeedbackModal";
+      modalEl.tabIndex = -1;
+      modalEl.innerHTML = `
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+            <div class="modal-header bg-plaster">
+              <h5 class="modal-title font-serif text-cobalt fw-bold">
+                <i class="bi bi-chat-heart me-2 text-terracotta"></i>Gửi đánh giá đơn hàng
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <form id="modalOrderFeedbackForm" novalidate>
+              <div class="modal-body p-4">
+                <div class="small text-muted mb-3" id="modalFbOrderInfo"></div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold d-block mb-1">Mức độ hài lòng của bạn</label>
+                  <div class="star-rating-picker" id="modalStarPicker">
+                    <button type="button" class="star-pick-btn active" data-star-val="1"><i class="bi bi-star-fill"></i></button>
+                    <button type="button" class="star-pick-btn active" data-star-val="2"><i class="bi bi-star-fill"></i></button>
+                    <button type="button" class="star-pick-btn active" data-star-val="3"><i class="bi bi-star-fill"></i></button>
+                    <button type="button" class="star-pick-btn active" data-star-val="4"><i class="bi bi-star-fill"></i></button>
+                    <button type="button" class="star-pick-btn active" data-star-val="5"><i class="bi bi-star-fill"></i></button>
+                  </div>
+                  <input type="hidden" id="modalFbRating" value="5">
+                </div>
+                <div class="mb-3">
+                  <label for="modalFbTopic" class="form-label small fw-semibold">Chủ đề đánh giá</label>
+                  <select id="modalFbTopic" class="form-select form-select-sm">
+                    <option value="Đồ uống">Hương vị đồ uống &amp; bánh</option>
+                    <option value="Phục vụ">Thái độ phục vụ</option>
+                    <option value="Không gian">Không gian &amp; chỗ ngồi</option>
+                    <option value="Góp ý">Góp ý cải thiện</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="modalFbContent" class="form-label small fw-semibold">Cảm nhận của bạn <span class="text-danger">*</span></label>
+                  <textarea id="modalFbContent" class="form-control" rows="3" maxlength="320" placeholder="Chia sẻ trải nghiệm của bạn về món nước hoặc buổi ghé quán..." required></textarea>
+                  <div class="invalid-feedback">Vui lòng nhập ít nhất 6 ký tự chia sẻ.</div>
+                </div>
+              </div>
+              <div class="modal-footer bg-light border-top">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="submit" class="btn btn-terracotta rounded-pill px-4 fw-semibold">
+                  <i class="bi bi-send-check me-1"></i>Gửi phản hồi
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modalEl);
+
+      const picker = modalEl.querySelector("#modalStarPicker");
+      const ratingInput = modalEl.querySelector("#modalFbRating");
+      picker.addEventListener("click", function (ev) {
+        const btn = ev.target.closest("[data-star-val]");
+        if (!btn) return;
+        const val = parseInt(btn.getAttribute("data-star-val"), 10) || 5;
+        ratingInput.value = String(val);
+        picker.querySelectorAll("[data-star-val]").forEach(function (b) {
+          const s = parseInt(b.getAttribute("data-star-val"), 10);
+          b.classList.toggle("active", s <= val);
+        });
+      });
+    }
+
+    const infoEl = modalEl.querySelector("#modalFbOrderInfo");
+    const contentEl = modalEl.querySelector("#modalFbContent");
+    const ratingInput = modalEl.querySelector("#modalFbRating");
+    const formEl = modalEl.querySelector("#modalOrderFeedbackForm");
+
+    infoEl.textContent = `Đơn ${order.id} • ${order.orderType === "dine-in" ? order.tableName : "Mang đi"} (${ns.storage.formatCurrency(order.subtotal)})`;
+    contentEl.value = "";
+    contentEl.classList.remove("is-invalid");
+    ratingInput.value = "5";
+    modalEl.querySelectorAll("[data-star-val]").forEach(function (b) { b.classList.add("active"); });
+
+    formEl.onsubmit = function (ev) {
+      ev.preventDefault();
+      const res = ns.storage.addFeedback({
+        userId: user ? user.userId : "",
+        orderId: order.id,
+        senderName: user ? user.fullName : (order.customerName || "Khách hàng"),
+        phone: user ? user.phone : "",
+        topic: modalEl.querySelector("#modalFbTopic").value,
+        rating: ratingInput.value,
+        content: contentEl.value
+      });
+      if (!res.ok) {
+        contentEl.classList.add("is-invalid");
+        showToast(res.message, "warning");
+        return;
+      }
+      window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+      showToast("Cảm ơn bạn đã gửi đánh giá cho quán!", "success");
+      if (typeof onSubmitted === "function") {
+        onSubmitted(res.feedback);
+      }
+    };
+
+    window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  }
+
   ns.PAYMENT_ACCOUNT = PAYMENT_ACCOUNT;
   ns.ui = {
     showToast: showToast,
@@ -704,6 +891,11 @@ window.Portico = window.Portico || {};
     buildReceiptInnerHtml: buildReceiptInnerHtml,
     openInvoiceModal: openInvoiceModal,
     printInvoice: printInvoice,
-    openPaymentQrModal: openPaymentQrModal
+    openPaymentQrModal: openPaymentQrModal,
+    buildPaginationHtml: buildPaginationHtml,
+    paginateSlice: paginateSlice,
+    renderStarsHtml: renderStarsHtml,
+    flashButtonSuccess: flashButtonSuccess,
+    openOrderFeedbackModal: openOrderFeedbackModal
   };
 })(window.Portico);

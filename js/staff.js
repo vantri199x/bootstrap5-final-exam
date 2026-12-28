@@ -1,11 +1,21 @@
 (function (ns) {
+  const POS_PAGE_SIZE = 6;
+  const ORDER_PAGE_SIZE = 6;
+  const BOOKING_PAGE_SIZE = 6;
+
   const state = {
     tableFilter: "all",
     orderFilter: "all",
     orderSearch: "",
+    orderSort: "date-desc",
+    orderPage: 1,
     bookingFilter: "all",
+    bookingSort: "slot-desc",
+    bookingPage: 1,
     posCategory: "all",
     posSearch: "",
+    posSort: "default",
+    posPage: 1,
     posTicket: [],
     checkoutOrder: null
   };
@@ -203,6 +213,8 @@
 
   function renderPosProducts() {
     const grid = document.getElementById("posProductsGrid");
+    const pagHost = document.getElementById("posProductsPagination");
+    const infoEl = document.getElementById("posProductsPageInfo");
     if (!grid) return;
     const esc = ns.storage.escapeHtml;
     const kw = state.posSearch.trim().toLowerCase();
@@ -212,7 +224,34 @@
       return true;
     });
 
-    grid.innerHTML = list
+    if (state.posSort === "price-asc") {
+      list.sort(function (a, b) { return a.price - b.price; });
+    } else if (state.posSort === "price-desc") {
+      list.sort(function (a, b) { return b.price - a.price; });
+    } else if (state.posSort === "name-asc") {
+      list.sort(function (a, b) { return a.name.localeCompare(b.name, "vi"); });
+    }
+
+    const sliced = ns.ui.paginateSlice(list, state.posPage, POS_PAGE_SIZE);
+    state.posPage = sliced.currentPage;
+
+    if (infoEl) {
+      infoEl.innerHTML = sliced.totalItems
+        ? `Món <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> / <strong class="num-text text-cobalt">${sliced.totalItems}</strong>`
+        : "0 món phù hợp";
+    }
+    if (pagHost) {
+      pagHost.innerHTML = sliced.totalItems
+        ? ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-pos-page")
+        : "";
+    }
+
+    if (!sliced.totalItems) {
+      grid.innerHTML = `<div class="col-12 py-4 text-center small text-muted">Không có món nào khớp từ khóa tìm kiếm.</div>`;
+      return;
+    }
+
+    grid.innerHTML = sliced.pageItems
       .map(function (p) {
         return `
           <div class="col-6 col-md-4">
@@ -256,6 +295,15 @@
     if (countEl) countEl.textContent = String(totalQty);
     if (subEl) subEl.textContent = ns.storage.formatCurrency(subtotal);
 
+    const mobileBar = document.getElementById("posMobileJumpBar");
+    const mobileCount = document.getElementById("posMobileJumpCount");
+    const mobileTotal = document.getElementById("posMobileJumpTotal");
+    if (mobileBar && mobileCount && mobileTotal) {
+      mobileBar.classList.toggle("d-none", totalQty === 0);
+      mobileCount.textContent = String(totalQty);
+      mobileTotal.textContent = `${ns.storage.formatCurrency(subtotal)} ↓`;
+    }
+
     if (!state.posTicket.length) {
       host.innerHTML = `
         <div class="text-center py-4 small text-muted">
@@ -298,6 +346,8 @@
 
   function renderOrdersQueue() {
     const tbody = document.getElementById("staffOrdersTableBody");
+    const pagHost = document.getElementById("staffOrdersPagination");
+    const infoEl = document.getElementById("staffOrdersPageInfo");
     if (!tbody) return;
     const esc = ns.storage.escapeHtml;
     const kw = state.orderSearch.trim().toLowerCase();
@@ -312,15 +362,33 @@
           if (!hay.includes(kw)) return false;
         }
         return true;
-      })
-      .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+      });
+
+    list.sort(function (a, b) {
+      if (state.orderSort === "date-asc") return new Date(a.createdAt) - new Date(b.createdAt);
+      if (state.orderSort === "total-desc") return (Number(b.subtotal) || 0) - (Number(a.subtotal) || 0);
+      if (state.orderSort === "total-asc") return (Number(a.subtotal) || 0) - (Number(b.subtotal) || 0);
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    });
+
+    const sliced = ns.ui.paginateSlice(list, state.orderPage, ORDER_PAGE_SIZE);
+    state.orderPage = sliced.currentPage;
 
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Không có đơn gọi món nào khớp bộ lọc.</td></tr>`;
+      if (infoEl) infoEl.textContent = "Hiển thị 0 đơn";
+      if (pagHost) pagHost.innerHTML = "";
       return;
     }
 
-    tbody.innerHTML = list
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> đơn`;
+    }
+    if (pagHost) {
+      pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-sord-page");
+    }
+
+    tbody.innerHTML = sliced.pageItems
       .map(function (order) {
         const meta = ns.ORDER_STATUS_META[order.status] || { label: order.status, badge: "secondary" };
         const placeBadge = order.orderType === "dine-in"
@@ -391,6 +459,8 @@
 
   function renderBookingsQueue() {
     const tbody = document.getElementById("staffBookingsTableBody");
+    const pagHost = document.getElementById("staffBookingsPagination");
+    const infoEl = document.getElementById("staffBookingsPageInfo");
     if (!tbody) return;
     const esc = ns.storage.escapeHtml;
 
@@ -398,17 +468,35 @@
       .getBookings()
       .filter(function (b) {
         return state.bookingFilter === "all" || b.status === state.bookingFilter;
-      })
-      .sort(function (a, b) {
-        return ns.storage.parseDateAndTime(b.date, b.time) - ns.storage.parseDateAndTime(a.date, a.time);
       });
+
+    list.sort(function (a, b) {
+      if (state.bookingSort === "slot-asc") {
+        return ns.storage.parseDateAndTime(a.date, a.time) - ns.storage.parseDateAndTime(b.date, b.time);
+      }
+      if (state.bookingSort === "guests-desc") return (Number(b.guestCount) || 0) - (Number(a.guestCount) || 0);
+      if (state.bookingSort === "guests-asc") return (Number(a.guestCount) || 0) - (Number(b.guestCount) || 0);
+      return ns.storage.parseDateAndTime(b.date, b.time) - ns.storage.parseDateAndTime(a.date, a.time);
+    });
+
+    const sliced = ns.ui.paginateSlice(list, state.bookingPage, BOOKING_PAGE_SIZE);
+    state.bookingPage = sliced.currentPage;
 
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có lịch đặt bàn nào ở mục này.</td></tr>`;
+      if (infoEl) infoEl.textContent = "Hiển thị 0 lịch đặt";
+      if (pagHost) pagHost.innerHTML = "";
       return;
     }
 
-    tbody.innerHTML = list
+    if (infoEl) {
+      infoEl.innerHTML = `Hiển thị <strong class="num-text text-cobalt">${sliced.fromItem}–${sliced.toItem}</strong> trên tổng <strong class="num-text text-cobalt">${sliced.totalItems}</strong> lịch đặt bàn`;
+    }
+    if (pagHost) {
+      pagHost.innerHTML = ns.ui.buildPaginationHtml(sliced.currentPage, sliced.totalPages, "data-sbk-page");
+    }
+
+    tbody.innerHTML = sliced.pageItems
       .map(function (bk) {
         const meta = ns.BOOKING_STATUS_META[bk.status] || { label: bk.status, badge: "secondary" };
         let btns = "";
@@ -639,7 +727,7 @@
       if (!btn) return;
       state.tableFilter = btn.getAttribute("data-table-filter");
       this.querySelectorAll("[data-table-filter]").forEach(function (b) {
-        b.className = `btn btn-sm rounded-pill px-3 ${b.getAttribute("data-table-filter") === state.tableFilter ? "btn-primary" : "btn-outline-primary"}`;
+        b.className = `btn btn-sm rounded-pill px-3 text-nowrap ${b.getAttribute("data-table-filter") === state.tableFilter ? "btn-primary" : "btn-outline-primary"}`;
       });
       renderTableMap();
     });
@@ -787,12 +875,30 @@
 
     document.getElementById("posSearchInput").addEventListener("input", function () {
       state.posSearch = this.value;
+      state.posPage = 1;
       renderPosProducts();
     });
 
     document.getElementById("posCategorySelect").addEventListener("change", function () {
       state.posCategory = this.value;
+      state.posPage = 1;
       renderPosProducts();
+    });
+
+    document.getElementById("posSortSelect").addEventListener("change", function () {
+      state.posSort = this.value;
+      state.posPage = 1;
+      renderPosProducts();
+    });
+
+    document.getElementById("posProductsPagination").addEventListener("click", function (event) {
+      const btn = event.target.closest("[data-pos-page]");
+      if (!btn) return;
+      const p = parseInt(btn.getAttribute("data-pos-page"), 10);
+      if (!Number.isNaN(p) && p >= 1) {
+        state.posPage = p;
+        renderPosProducts();
+      }
     });
 
     document.getElementById("posProductsGrid").addEventListener("click", function (event) {
@@ -924,6 +1030,7 @@
       const btn = event.target.closest("[data-sorder-filter]");
       if (!btn) return;
       state.orderFilter = btn.getAttribute("data-sorder-filter");
+      state.orderPage = 1;
       this.querySelectorAll("[data-sorder-filter]").forEach(function (b) {
         b.className = `btn btn-sm rounded-pill px-3 text-nowrap ${b.getAttribute("data-sorder-filter") === state.orderFilter ? "btn-primary" : "btn-outline-primary"}`;
       });
@@ -932,17 +1039,73 @@
 
     document.getElementById("staffOrderSearch").addEventListener("input", function () {
       state.orderSearch = this.value;
+      state.orderPage = 1;
       renderOrdersQueue();
+    });
+
+    document.getElementById("staffOrderSort").addEventListener("change", function () {
+      state.orderSort = this.value;
+      state.orderPage = 1;
+      renderOrdersQueue();
+    });
+
+    document.querySelectorAll("[data-sord-th]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        const col = th.getAttribute("data-sord-th");
+        if (col === "date") state.orderSort = state.orderSort === "date-desc" ? "date-asc" : "date-desc";
+        else if (col === "total") state.orderSort = state.orderSort === "total-desc" ? "total-asc" : "total-desc";
+        document.getElementById("staffOrderSort").value = state.orderSort;
+        state.orderPage = 1;
+        renderOrdersQueue();
+      });
+    });
+
+    document.getElementById("staffOrdersPagination").addEventListener("click", function (event) {
+      const btn = event.target.closest("[data-sord-page]");
+      if (!btn) return;
+      const p = parseInt(btn.getAttribute("data-sord-page"), 10);
+      if (!Number.isNaN(p) && p >= 1) {
+        state.orderPage = p;
+        renderOrdersQueue();
+      }
     });
 
     document.getElementById("staffBookingFilterGroup").addEventListener("click", function (event) {
       const btn = event.target.closest("[data-sbooking-filter]");
       if (!btn) return;
       state.bookingFilter = btn.getAttribute("data-sbooking-filter");
+      state.bookingPage = 1;
       this.querySelectorAll("[data-sbooking-filter]").forEach(function (b) {
         b.className = `btn btn-sm rounded-pill px-3 text-nowrap ${b.getAttribute("data-sbooking-filter") === state.bookingFilter ? "btn-primary" : "btn-outline-primary"}`;
       });
       renderBookingsQueue();
+    });
+
+    document.getElementById("staffBookingSort").addEventListener("change", function () {
+      state.bookingSort = this.value;
+      state.bookingPage = 1;
+      renderBookingsQueue();
+    });
+
+    document.querySelectorAll("[data-sbk-th]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        const col = th.getAttribute("data-sbk-th");
+        if (col === "slot") state.bookingSort = state.bookingSort === "slot-desc" ? "slot-asc" : "slot-desc";
+        else if (col === "guests") state.bookingSort = state.bookingSort === "guests-desc" ? "guests-asc" : "guests-desc";
+        document.getElementById("staffBookingSort").value = state.bookingSort;
+        state.bookingPage = 1;
+        renderBookingsQueue();
+      });
+    });
+
+    document.getElementById("staffBookingsPagination").addEventListener("click", function (event) {
+      const btn = event.target.closest("[data-sbk-page]");
+      if (!btn) return;
+      const p = parseInt(btn.getAttribute("data-sbk-page"), 10);
+      if (!Number.isNaN(p) && p >= 1) {
+        state.bookingPage = p;
+        renderBookingsQueue();
+      }
     });
 
     ["checkoutDiscountValue", "checkoutVatRate"].forEach(function (id) {

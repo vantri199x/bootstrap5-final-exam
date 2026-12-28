@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-arch.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
@@ -19,8 +19,8 @@
     <section class="page-banner py-3">
       <div class="container-xxl px-3 px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-          <span class="badge bg-warning text-dark rounded-pill px-3 py-1 mb-1 fw-medium">Quản lý cửa hàng</span>
-          <h1 class="h3 fw-bold mb-0">Doanh thu, hóa đơn &amp; thực đơn</h1>
+          <span class="badge bg-warning text-dark rounded-pill px-3 py-1 mb-1 fw-medium">Praetorium · Quản lý cửa hàng</span>
+          <h1 class="h3 fw-bold mb-0">Doanh thu, hóa đơn, thực đơn &amp; phản hồi</h1>
         </div>
         <div class="d-flex flex-wrap gap-2">
           <a href="staff.html" class="btn btn-sm btn-light rounded-pill px-3 fw-medium text-cobalt text-nowrap">
@@ -35,6 +35,7 @@
         </div>
       </div>
     </section>
+    <div class="greek-meander-band"></div>
 
     <section class="py-4">
       <div class="container-xxl px-3 px-lg-4">
@@ -56,6 +57,12 @@
               <span class="badge rounded-pill bg-terracotta ms-1 num-text" id="adminTotalProductsBadge">0</span>
             </button>
           </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link fw-semibold" id="tabBtnFeedbacks" data-bs-toggle="tab" data-bs-target="#paneFeedbacks" type="button" role="tab">
+              <i class="bi bi-chat-quote me-1"></i>Phản hồi khách
+              <span class="badge rounded-pill bg-olive ms-1 num-text" id="adminFeedbacksBadge">0</span>
+            </button>
+          </li>
         </ul>
 
         <div class="tab-content">
@@ -64,7 +71,7 @@
               <div class="row g-3 align-items-end">
                 <div class="col-12 col-lg-6">
                   <label class="form-label small fw-semibold text-muted mb-2 d-block">Kỳ thống kê doanh thu</label>
-                  <div class="d-flex flex-wrap gap-2" id="revPeriodButtons">
+                  <div class="mobile-pill-scroll gap-2" id="revPeriodButtons">
                     <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-rev-period="today">Hôm nay</button>
                     <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-rev-period="week">7 ngày qua</button>
                     <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 text-nowrap" data-rev-period="month">30 ngày qua</button>
@@ -91,7 +98,7 @@
 
             <div class="row g-3 mb-4">
               <div class="col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm rounded-4 p-3 p-lg-4 h-100">
+                <div class="kpi-plaque shadow-sm p-3 p-lg-4 h-100">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="small text-muted">Tổng doanh thu</span>
                     <span class="badge bg-sand-subtle text-cobalt rounded-pill"><i class="bi bi-cash-stack"></i></span>
@@ -101,7 +108,7 @@
                 </div>
               </div>
               <div class="col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm rounded-4 p-3 p-lg-4 h-100">
+                <div class="kpi-plaque shadow-sm p-3 p-lg-4 h-100">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="small text-muted">Số hóa đơn đã thu</span>
                     <span class="badge bg-sand-subtle text-cobalt rounded-pill"><i class="bi bi-receipt"></i></span>
@@ -111,7 +118,7 @@
                 </div>
               </div>
               <div class="col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm rounded-4 p-3 p-lg-4 h-100">
+                <div class="kpi-plaque shadow-sm p-3 p-lg-4 h-100">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="small text-muted">Giá trị trung bình / đơn</span>
                     <span class="badge bg-sand-subtle text-cobalt rounded-pill"><i class="bi bi-graph-up-arrow"></i></span>
@@ -121,7 +128,7 @@
                 </div>
               </div>
               <div class="col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm rounded-4 p-3 p-lg-4 h-100">
+                <div class="kpi-plaque shadow-sm p-3 p-lg-4 h-100">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="small text-muted">Số ly &amp; bánh bán ra</span>
                     <span class="badge bg-sand-subtle text-cobalt rounded-pill"><i class="bi bi-cup-hot"></i></span>
@@ -160,22 +167,30 @@
           <div class="tab-pane fade" id="paneInvoices" role="tabpanel">
             <div class="card border-0 shadow-sm rounded-4 p-3 mb-3 bg-white">
               <div class="row g-2 align-items-center">
-                <div class="col-12 col-md-4">
+                <div class="col-12 col-lg-3">
                   <div class="input-group input-group-sm">
                     <span class="input-group-text bg-plaster border-end-0"><i class="bi bi-search text-cobalt"></i></span>
-                    <input type="search" id="invFilterCode" class="form-control border-start-0" placeholder="Tìm mã HĐ, mã đơn hoặc tên khách...">
+                    <input type="search" id="invFilterCode" class="form-control border-start-0" placeholder="Tìm mã HĐ, mã đơn, tên khách...">
                   </div>
                 </div>
-                <div class="col-6 col-md-3">
+                <div class="col-6 col-lg-2">
                   <input type="date" id="invFilterDate" class="form-control form-control-sm num-text" aria-label="Lọc theo ngày">
                 </div>
-                <div class="col-6 col-md-3">
+                <div class="col-6 col-lg-2">
                   <select id="invFilterStaff" class="form-select form-select-sm" aria-label="Lọc theo nhân viên thu ngân">
                     <option value="all">Tất cả nhân viên</option>
                   </select>
                 </div>
-                <div class="col-12 col-md-2 text-md-end">
-                  <button type="button" id="btnResetInvoiceFilter" class="btn btn-sm btn-outline-secondary rounded-pill px-3 w-100 w-md-auto text-nowrap">
+                <div class="col-8 col-lg-3">
+                  <select id="invFilterSort" class="form-select form-select-sm" aria-label="Sắp xếp hóa đơn">
+                    <option value="date-desc">Thời gian: Mới → Cũ</option>
+                    <option value="date-asc">Thời gian: Cũ → Mới</option>
+                    <option value="total-desc">Tổng tiền: Cao → Thấp</option>
+                    <option value="total-asc">Tổng tiền: Thấp → Cao</option>
+                  </select>
+                </div>
+                <div class="col-4 col-lg-2 text-end">
+                  <button type="button" id="btnResetInvoiceFilter" class="btn btn-sm btn-outline-secondary rounded-pill px-3 w-100 text-nowrap">
                     <i class="bi bi-arrow-counterclockwise me-1"></i>Đặt lại
                   </button>
                 </div>
@@ -187,49 +202,61 @@
                 <table class="table table-ops table-hover align-middle mb-0">
                   <thead class="small">
                     <tr>
-                      <th class="ps-3" style="width: 155px;">Mã hóa đơn</th>
-                      <th style="width: 150px;">Ngày &amp; Giờ thu</th>
+                      <th class="ps-3 th-sortable" style="width: 155px;" data-inv-th-sort="code">Mã hóa đơn <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
+                      <th class="th-sortable" style="width: 155px;" data-inv-th-sort="date">Ngày &amp; Giờ thu <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
                       <th>Khách &amp; Bàn</th>
                       <th style="width: 155px;">Thu ngân</th>
                       <th class="text-center" style="width: 130px;">Thanh toán</th>
-                      <th class="text-end" style="width: 135px;">Tổng cộng</th>
+                      <th class="text-end th-sortable" style="width: 140px;" data-inv-th-sort="total">Tổng cộng <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
                       <th class="pe-3 text-end" style="width: 185px;">Thao tác</th>
                     </tr>
                   </thead>
                   <tbody id="adminInvoicesTableBody"></tbody>
                 </table>
               </div>
+              <div class="table-footer-bar d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <span class="small text-muted" id="adminInvoicesPageInfo"></span>
+                <nav aria-label="Phân trang hóa đơn">
+                  <ul class="pagination pagination-sm mb-0" id="adminInvoicesPagination"></ul>
+                </nav>
+              </div>
             </div>
-
-            <nav class="mt-3 d-flex justify-content-center" aria-label="Phân trang hóa đơn">
-              <ul class="pagination pagination-sm mb-0" id="adminInvoicesPagination"></ul>
-            </nav>
           </div>
 
           <div class="tab-pane fade" id="paneProducts" role="tabpanel">
             <div class="card border-0 shadow-sm rounded-4 p-3 mb-3 bg-white">
               <div class="row g-2 align-items-center">
-                <div class="col-12 col-lg-4">
+                <div class="col-12 col-lg-3">
                   <div class="input-group input-group-sm">
                     <span class="input-group-text bg-plaster border-end-0"><i class="bi bi-search text-cobalt"></i></span>
-                    <input type="search" id="prodAdminSearch" class="form-control border-start-0" placeholder="Tìm tên món hoặc mô tả...">
+                    <input type="search" id="prodAdminSearch" class="form-control border-start-0" placeholder="Tìm tên món, mô tả...">
                   </div>
                 </div>
-                <div class="col-6 col-lg-3">
+                <div class="col-6 col-lg-2">
                   <select id="prodAdminCategory" class="form-select form-select-sm">
                     <option value="all">Tất cả danh mục</option>
                   </select>
                 </div>
-                <div class="col-6 col-lg-3">
+                <div class="col-6 col-lg-2">
                   <select id="prodAdminStatus" class="form-select form-select-sm">
                     <option value="all">Tất cả trạng thái</option>
                     <option value="available">Đang còn món</option>
                     <option value="out">Đang tạm hết</option>
                   </select>
                 </div>
-                <div class="col-12 col-lg-2 text-lg-end">
-                  <button type="button" id="btnOpenCreateProduct" class="btn btn-sm btn-terracotta rounded-pill px-3 fw-semibold w-100 w-lg-auto text-nowrap">
-                    <i class="bi bi-plus-circle me-1"></i>Thêm món mới
+                <div class="col-7 col-lg-3">
+                  <select id="prodAdminSort" class="form-select form-select-sm" aria-label="Sắp xếp danh sách món">
+                    <option value="newest">Thứ tự: Mới → Cũ</option>
+                    <option value="oldest">Thứ tự: Cũ → Mới</option>
+                    <option value="price-asc">Giá bán: Thấp → Cao</option>
+                    <option value="price-desc">Giá bán: Cao → Thấp</option>
+                    <option value="name-asc">Tên món: A → Z</option>
+                    <option value="name-desc">Tên món: Z → A</option>
+                  </select>
+                </div>
+                <div class="col-5 col-lg-2 text-end">
+                  <button type="button" id="btnOpenCreateProduct" class="btn btn-sm btn-terracotta rounded-pill px-3 fw-semibold w-100 text-nowrap">
+                    <i class="bi bi-plus-circle me-1"></i>Thêm món
                   </button>
                 </div>
               </div>
@@ -240,16 +267,57 @@
                 <table class="table table-ops table-hover align-middle mb-0">
                   <thead class="small">
                     <tr>
-                      <th class="ps-3" style="width: 240px;">Món</th>
-                      <th style="width: 145px;">Danh mục</th>
-                      <th class="text-end" style="width: 115px;">Giá bán</th>
-                      <th style="min-width: 240px;">Mô tả</th>
-                      <th class="text-center" style="width: 135px;">Tình trạng</th>
+                      <th class="ps-3 th-sortable" style="width: 245px;" data-prod-th-sort="name">Món <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
+                      <th class="th-sortable" style="width: 150px;" data-prod-th-sort="category">Danh mục <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
+                      <th class="text-end th-sortable" style="width: 125px;" data-prod-th-sort="price">Giá bán <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
+                      <th style="min-width: 230px;">Mô tả</th>
+                      <th class="text-center th-sortable" style="width: 140px;" data-prod-th-sort="status">Tình trạng <i class="bi bi-arrow-down-up small ms-1 opacity-50"></i></th>
                       <th class="pe-3 text-end" style="width: 155px;">Chỉnh sửa</th>
                     </tr>
                   </thead>
                   <tbody id="adminProductsTableBody"></tbody>
                 </table>
+              </div>
+              <div class="table-footer-bar d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <span class="small text-muted" id="adminProductsPageInfo"></span>
+                <nav aria-label="Phân trang danh sách món">
+                  <ul class="pagination pagination-sm mb-0" id="adminProductsPagination"></ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="paneFeedbacks" role="tabpanel">
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-3 bg-white">
+              <div class="row g-2 align-items-center">
+                <div class="col-12 col-lg-6">
+                  <div class="mobile-pill-scroll gap-2" id="adminFbFilterGroup">
+                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 text-nowrap" data-fb-filter="all">Tất cả phản hồi</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-fb-filter="unreplied">Chờ trả lời</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-fb-filter="replied">Đã trả lời</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" data-fb-filter="hidden">Đang ẩn</button>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <select id="adminFbSort" class="form-select form-select-sm" aria-label="Sắp xếp phản hồi">
+                    <option value="date-desc">Thời gian: Mới → Cũ</option>
+                    <option value="date-asc">Thời gian: Cũ → Mới</option>
+                    <option value="rating-desc">Đánh giá: 5 sao → 1 sao</option>
+                    <option value="rating-asc">Đánh giá: 1 sao → 5 sao</option>
+                  </select>
+                </div>
+                <div class="col-sm-6 col-lg-3 text-sm-end">
+                  <div class="small text-muted text-nowrap" id="adminFbSummaryMeta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-3" id="adminFeedbacksListHost"></div>
+            <div class="card border-0 shadow-sm rounded-4 mt-3 overflow-hidden">
+              <div class="table-footer-bar d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <span class="small text-muted" id="adminFeedbacksPageInfo"></span>
+                <nav aria-label="Phân trang phản hồi">
+                  <ul class="pagination pagination-sm mb-0" id="adminFeedbacksPagination"></ul>
+                </nav>
               </div>
             </div>
           </div>
@@ -326,6 +394,39 @@
             <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
             <button type="submit" class="btn btn-terracotta rounded-pill px-4 fw-semibold">
               <i class="bi bi-check2-circle me-1"></i>Lưu thông tin món
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade no-print" id="adminReplyFeedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+        <div class="modal-header bg-plaster py-3 px-4">
+          <h5 class="modal-title font-serif fw-bold text-cobalt">
+            <i class="bi bi-reply-fill me-2 text-terracotta"></i>Phản hồi ý kiến khách hàng
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <form id="adminReplyFeedbackForm" novalidate>
+          <div class="modal-body p-4">
+            <input type="hidden" id="replyFbId">
+            <div class="p-3 rounded-3 bg-plaster small mb-3">
+              <div class="fw-bold text-cobalt mb-1" id="replyFbSender"></div>
+              <div class="text-muted fst-italic" id="replyFbOriginalContent"></div>
+            </div>
+            <div>
+              <label for="replyFbTextarea" class="form-label small fw-semibold">Nội dung quán phản hồi (hiển thị công khai dưới đánh giá)</label>
+              <textarea id="replyFbTextarea" class="form-control" rows="3" maxlength="320" placeholder="Gửi lời cảm ơn hoặc giải đáp chi tiết tới khách hàng..." required></textarea>
+              <div class="invalid-feedback">Vui lòng nhập nội dung phản hồi (tối thiểu 4 ký tự).</div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light border-top">
+            <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+              <i class="bi bi-check2-circle me-1"></i>Lưu lời phản hồi
             </button>
           </div>
         </form>

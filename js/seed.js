@@ -448,10 +448,63 @@ window.Portico = window.Portico || {};
     return { orders: orders, invoices: invoices };
   }
 
+  function buildInitialFeedbacks() {
+    return [
+      {
+        id: "FB-2603",
+        userId: "",
+        orderId: "ORD-3006",
+        senderName: "Trịnh Gia Huy",
+        phone: "0938112233",
+        topic: "Phục vụ",
+        rating: 4,
+        content: "Sân thượng vườn ô liu buổi tối mát và lên đèn ấm cúng. Tối cuối tuần hơi đông nên chờ nước khoảng 10 phút nhưng các bạn nhân viên hỗ trợ rất nhiệt tình.",
+        visible: true,
+        replyText: "",
+        repliedBy: "",
+        repliedAt: "",
+        createdAt: daysAgoISO(1, 20, 15)
+      },
+      {
+        id: "FB-2602",
+        userId: "USR-CUST-01",
+        orderId: "ORD-3002",
+        senderName: "Lê Hoàng Nam",
+        phone: "0987654321",
+        topic: "Đồ uống",
+        rating: 5,
+        content: "Espresso Romano thêm lát chanh vàng uống buổi sáng rất tỉnh táo mà hậu vị thanh. Bánh sừng bò nhân hạnh nhân nướng ấm giòn rụm, rất đáng thử.",
+        visible: true,
+        replyText: "Cảm ơn anh Nam đã ghé quán mỗi sáng! Bếp bánh luôn ra mẻ Croissant đầu tiên lúc 07:00 để khách dùng kèm cà phê nóng ạ.",
+        repliedBy: "Nguyễn Minh Quân",
+        repliedAt: daysAgoISO(2, 11, 30),
+        createdAt: daysAgoISO(3, 9, 20)
+      },
+      {
+        id: "FB-2601",
+        userId: "",
+        orderId: "",
+        senderName: "Đặng Minh Châu",
+        phone: "0978123456",
+        topic: "Không gian",
+        rating: 5,
+        content: "Sảnh cột đá bên trong yên tĩnh, bàn rộng và ổ điện bố trí ngay cạnh từng góc nên ngồi làm việc cả buổi chiều rất dễ chịu.",
+        visible: true,
+        replyText: "Rất vui vì không gian sảnh trong nhà hợp ý bạn Châu. Hẹn gặp lại bạn ở Portico nhé!",
+        repliedBy: "Nguyễn Minh Quân",
+        repliedAt: daysAgoISO(5, 16, 0),
+        createdAt: daysAgoISO(6, 14, 40)
+      }
+    ];
+  }
+
   function seedIfNeeded() {
     const SEED_VERSION = "v4_card_match";
     const currentSeed = localStorage.getItem(ns.KEYS.SEEDED);
     if (currentSeed === SEED_VERSION && ns.storage.getUsers().length > 0 && ns.storage.getProducts().length > 0) {
+      if (ns.storage.getFeedbacks().length === 0) {
+        ns.storage.saveFeedbacks(buildInitialFeedbacks());
+      }
       return;
     }
 
@@ -472,6 +525,9 @@ window.Portico = window.Portico || {};
     ns.storage.saveBookings(bookings);
     ns.storage.saveOrders(sampleData.orders);
     ns.storage.saveInvoices(sampleData.invoices);
+    if (ns.storage.getFeedbacks().length === 0) {
+      ns.storage.saveFeedbacks(buildInitialFeedbacks());
+    }
     localStorage.setItem(ns.KEYS.SEEDED, SEED_VERSION);
   }
 

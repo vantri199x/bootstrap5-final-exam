@@ -71,61 +71,65 @@
     tbody.innerHTML = items
       .map(function (item) {
         return `
-          <tr data-cart-row="${esc(item.itemKey)}">
-            <td class="ps-4 py-3">
-              <div class="d-flex align-items-start gap-3">
-                <img
-                  src="${esc(item.image)}"
-                  alt="${esc(item.productName)}"
-                  width="68"
-                  height="52"
-                  class="rounded-3 object-fit-cover border flex-shrink-0"
-                  data-fallback="dish"
-                >
-                <div class="flex-grow-1">
-                  <div class="fw-bold text-cobalt">${esc(item.productName)}</div>
-                  <div class="small text-muted num-text mb-2">
-                    Đơn giá: ${ns.storage.formatCurrency(item.unitPrice)}
-                    ${item.available ? "" : `<span class="badge bg-danger ms-2">Vừa tạm hết</span>`}
-                  </div>
-                  <input
-                    type="text"
-                    class="form-control form-control-sm"
-                    maxlength="120"
-                    placeholder="Ghi chú món này (ít đá, ít ngọt...)"
-                    value="${esc(item.note)}"
-                    data-cart-note="${esc(item.itemKey)}"
+          <div class="cart-item-card p-3 px-sm-4" data-cart-row="${esc(item.itemKey)}">
+            <div class="row g-3 align-items-center">
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-start gap-3">
+                  <img
+                    src="${esc(item.image)}"
+                    alt="${esc(item.productName)}"
+                    width="74"
+                    height="56"
+                    class="rounded-3 object-fit-cover border flex-shrink-0"
+                    data-fallback="dish"
                   >
+                  <div class="flex-grow-1" style="min-width: 0;">
+                    <div class="fw-bold text-cobalt">${esc(item.productName)}</div>
+                    <div class="small text-muted num-text mb-2">
+                      Đơn giá: ${ns.storage.formatCurrency(item.unitPrice)}
+                      ${item.available ? "" : `<span class="badge bg-danger ms-2">Vừa tạm hết</span>`}
+                    </div>
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      maxlength="120"
+                      placeholder="Ghi chú món này (ít đá, ít ngọt...)"
+                      value="${esc(item.note)}"
+                      data-cart-note="${esc(item.itemKey)}"
+                    >
+                  </div>
                 </div>
               </div>
-            </td>
-            <td class="text-center">
-              <div class="input-group input-group-sm mx-auto" style="max-width: 120px;">
-                <button class="btn btn-outline-primary" type="button" data-cart-step="-1" data-item-key="${esc(item.itemKey)}">
-                  <i class="bi bi-dash"></i>
-                </button>
-                <input
-                  type="number"
-                  class="form-control text-center num-text"
-                  min="1"
-                  max="99"
-                  value="${item.quantity}"
-                  data-cart-qty="${esc(item.itemKey)}"
-                >
-                <button class="btn btn-outline-primary" type="button" data-cart-step="1" data-item-key="${esc(item.itemKey)}">
-                  <i class="bi bi-plus"></i>
+
+              <div class="col-6 col-md-3">
+                <div class="input-group input-group-sm" style="max-width: 124px;">
+                  <button class="btn btn-outline-primary" type="button" data-cart-step="-1" data-item-key="${esc(item.itemKey)}">
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <input
+                    type="number"
+                    class="form-control text-center num-text"
+                    min="1"
+                    max="99"
+                    value="${item.quantity}"
+                    data-cart-qty="${esc(item.itemKey)}"
+                  >
+                  <button class="btn btn-outline-primary" type="button" data-cart-step="1" data-item-key="${esc(item.itemKey)}">
+                    <i class="bi bi-plus"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-6 col-md-3 d-flex justify-content-end align-items-center gap-3">
+                <span class="num-text text-terracotta text-nowrap fs-6">
+                  ${ns.storage.formatCurrency(item.lineTotal)}
+                </span>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-circle flex-shrink-0" data-cart-delete="${esc(item.itemKey)}" title="Bỏ món">
+                  <i class="bi bi-x-lg"></i>
                 </button>
               </div>
-            </td>
-            <td class="text-end text-nowrap num-text text-terracotta">
-              ${ns.storage.formatCurrency(item.lineTotal)}
-            </td>
-            <td class="pe-3 text-end">
-              <button type="button" class="btn btn-sm btn-outline-danger rounded-circle" data-cart-delete="${esc(item.itemKey)}" title="Bỏ món">
-                <i class="bi bi-x-lg"></i>
-              </button>
-            </td>
-          </tr>
+            </div>
+          </div>
         `;
       })
       .join("");
