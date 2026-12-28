@@ -127,6 +127,14 @@ h1, h2, h3, h4, .font-serif {
   color: var(--portico-cobalt) !important;
 }
 
+.portico-lockup {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-inline: auto;
+}
+
 .nav-pills {
   --bs-nav-pills-link-active-bg: #1b4d89;
   --bs-nav-pills-link-active-color: #ffffff;

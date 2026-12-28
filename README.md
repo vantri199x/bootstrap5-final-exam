@@ -54,7 +54,8 @@ bootstrap5-final-exam/
 │   ├── staff.js                # Xử lý sơ đồ 12 bàn, POS tạo order, duyệt trạng thái và thu ngân xuất hóa đơn
 │   └── admin.js                # Xử lý thống kê doanh thu, tra cứu hóa đơn và thêm/sửa/xóa món
 └── assets/
-    ├── logo-arch.svg           # Biểu trưng cổng vòm Caffè Portico
+    ├── logo-arch.svg           # Biểu trưng cổng vòm Caffè Portico (navbar, chân trang & favicon)
+    ├── logo-lockup.svg         # Biểu trưng ngang kèm tên "Caffè Portico" (trang đăng nhập/đăng ký)
     ├── hero-mediterranean.svg  # Minh họa khung cảnh hiên vòm đá Địa Trung Hải ở Trang chủ
     ├── tile-pattern.svg        # Họa tiết dải gạch men Majolica
     ├── placeholder-dish.svg    # Hình dự phòng khi ảnh món ăn bị lỗi tải
