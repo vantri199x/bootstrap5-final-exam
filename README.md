@@ -62,7 +62,8 @@ bootstrap5-final-exam/
     ├── placeholder-space.svg   # Hình dự phòng khi ảnh không gian/mã QR bị lỗi tải
     ├── greek-meander.svg       # Đường diềm kỷ hà Hy Lạp (Greek Key / Meander)
     ├── laurel-divider.svg      # Hoa văn nhành ô liu – nguyệt quế ngăn cách cổ điển
-    └── qr-payment.jpg          # Ảnh mã VietQR thanh toán chuyển khoản của quán
+    ├── qr-payment.jpg          # Ảnh mã VietQR thanh toán chuyển khoản của quán
+    └── qr-invoice.png          # Ảnh mã QR in kèm trên mẫu hóa đơn chuyển khoản
 ```
 
 ---
@@ -187,3 +188,96 @@ Hàm `enforceRouteAccess()` trong `js/auth.js` kiểm tra phiên đăng nhập n
 - Mã hóa mật khẩu bằng `bcrypt`, cấp phát phiên làm việc qua `JWT` (`HttpOnly Cookie`) và kiểm tra phân quyền chặt chẽ ở tầng máy chủ.
 - Tích hợp `WebSocket` (Socket.IO) để đồng bộ tức thì đơn gọi món từ bàn khách xuống màn hình pha chế và sơ đồ bàn của thu ngân theo thời gian thực.
 - Kết nối cổng thanh toán VietQR / Casso / PayOS để tự động gạch nợ hóa đơn ngay khi khách chuyển khoản thành công, đồng thời bổ sung xuất báo cáo doanh thu ra tệp Excel/PDF.
+
+---
+
+## 11. Tổng Hợp Chi Tiết Các Thuộc Tính & Thành Phần Bootstrap 5 Sử Dụng Trong Dự Án
+
+### 11.1. Thư Viện CDN Được Tích Hợp
+Trên toàn bộ 9 tệp `.html` của dự án đều nạp đồng bộ 3 gói thư viện chính thức:
+1. **Bootstrap 5.3.3 CSS**: `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css`
+2. **Bootstrap 5.3.3 JS Bundle** (đã tích hợp sẵn Popper.js cho Dropdown): `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js`
+3. **Bootstrap Icons 1.11.3**: `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css` (dùng xuyên suốt qua cú pháp `<i class="bi bi-*"></i>`).
+
+---
+
+### 11.2. Các Thuộc Tính HTML Đặc Trưng (`data-bs-*` & ARIA)
+Dự án khai thác **Data Attributes API** chuẩn của Bootstrap 5 để điều khiển tương tác giao diện:
+
+| Thuộc tính HTML | Chức năng trong dự án | Tệp sử dụng tiêu biểu |
+| :--- | :--- | :--- |
+| `data-bs-toggle="collapse"` + `data-bs-target="#mainNavCollapse"` | Mở / thu gọn thanh điều hướng trên màn hình `< 1200px` | `js/common.js` |
+| `data-bs-toggle="offcanvas"` + `data-bs-target="#quickCartOffcanvas"` | Mở ngăn trượt xem nhanh giỏ món từ cạnh phải màn hình | `js/common.js` |
+| `data-bs-dismiss="offcanvas"` | Đóng ngăn trượt Offcanvas giỏ món | `js/common.js` |
+| `data-bs-toggle="dropdown"` | Mở menu thả xuống của tài khoản người dùng trên Navbar | `js/common.js` |
+| `data-bs-toggle="tab"` + `data-bs-target="#..."` | Chuyển đổi giữa các Tab chức năng không cần tải lại trang | `my-orders.html`, `staff.html`, `admin.html` |
+| `data-bs-dismiss="modal"` | Đóng hộp thoại Modal trên nút `.btn-close` và nút Hủy / Đóng | `menu.html`, `staff.html`, `admin.html`, `js/common.js` |
+| `data-bs-dismiss="toast"` | Tắt thông báo Toast nổi ở góc dưới bên phải | `js/common.js` |
+| `role="switch"`, `role="tablist"`, `role="tab"`, `role="tabpanel"`, `role="progressbar"`, `role="group"`, `role="alert"`, `aria-*` | Bộ thuộc tính ngữ nghĩa & hỗ trợ tiếp cận (Accessibility) đi kèm Switch, Tabs, Progress bar, Button group, Alert, Modal, Offcanvas và Toast | Toàn bộ các trang HTML & `js/common.js`, `js/admin.js` |
+
+---
+
+### 11.3. Ghi Đè Biến CSS Gốc Của Bootstrap 5 (`--bs-*` Custom Properties)
+Tệp `css/style.css` tùy biến bảng màu Địa Trung Hải trực tiếp thông qua hệ thống biến CSS gốc của Bootstrap 5:
+
+- **Cấp toàn cục (`:root`)**:
+  - Bảng màu chủ đề & RGB: `--bs-primary`, `--bs-primary-rgb` (xanh Cobalt `#1b4d89`); `--bs-secondary`, `--bs-secondary-rgb` (đất nung Terracotta `#c65d3b`); `--bs-success`, `--bs-success-rgb` (xanh Ô liu `#556b4d`); `--bs-warning`, `--bs-warning-rgb` (`#c8963e`); `--bs-danger`, `--bs-danger-rgb` (`#b5382a`); `--bs-light`, `--bs-light-rgb` (`#f2ebe0`); `--bs-dark`, `--bs-dark-rgb` (`#1e2530`).
+  - Nền, chữ, viền, phông chữ & liên kết: `--bs-body-bg`, `--bs-body-color`, `--bs-border-color`, `--bs-font-sans-serif`, `--bs-link-color`, `--bs-link-hover-color`.
+- **Cấp thành phần (Component-level)**:
+  - **Button** (`.btn-primary`, `.btn-outline-primary`, `.btn-secondary`, `.btn-success` và lớp mở rộng `.btn-terracotta`, `.btn-outline-terracotta`): `--bs-btn-color`, `--bs-btn-bg`, `--bs-btn-border-color`, `--bs-btn-hover-color`, `--bs-btn-hover-bg`, `--bs-btn-hover-border-color`, `--bs-btn-active-color`, `--bs-btn-active-bg`, `--bs-btn-active-border-color`.
+  - **Nav Pills** (`.nav-pills`): `--bs-nav-pills-link-active-bg`, `--bs-nav-pills-link-active-color`.
+  - **Pagination** (`.pagination`): `--bs-pagination-color`, `--bs-pagination-hover-color`, `--bs-pagination-active-bg`, `--bs-pagination-active-border-color`.
+
+---
+
+### 11.4. Hệ Thống Bố Cục & Lưới 12 Cột (Layout & Grid System)
+- **Containers**:
+  - `.container`: Dùng cho các trang hướng khách hàng (`index.html`, `menu.html`, `booking.html`, `cart.html`, `my-orders.html`, `login.html`, `register.html`) và Footer.
+  - `.container-xxl`: Dùng cho thanh Navbar dùng chung và 2 trang điều hành nhiều cột dữ liệu (`staff.html`, `admin.html`).
+- **Rows & Gutters**: `.row` kết hợp khoảng cách linh hoạt `.g-2`, `.g-3`, `.g-4`, `.g-sm-3`, `.g-lg-5`.
+- **Responsive Columns (5 bậc `xs`, `sm`, `md`, `lg`, `xl`)**: `.col-4`, `.col-5`, `.col-6`, `.col-7`, `.col-8`, `.col-12`, `.col-sm-2`, `.col-sm-4`, `.col-sm-5`, `.col-sm-6`, `.col-sm-7`, `.col-md-4`, `.col-md-5`, `.col-md-6`, `.col-md-7`, `.col-md-8`, `.col-md-10`, `.col-lg-2`, `.col-lg-3`, `.col-lg-4`, `.col-lg-5`, `.col-lg-6`, `.col-lg-7`, `.col-lg-8`, `.col-xl-3`, `.col-xl-6`.
+
+---
+
+### 11.5. Các Thành Phần Giao Diện (Bootstrap 5 Components)
+1. **Navbar & Collapse**: `.navbar`, `.navbar-expand-xl`, `.navbar-brand`, `.navbar-toggler`, `.navbar-toggler-icon`, `.collapse`, `.navbar-collapse`, `.navbar-nav`, `.nav-item`, `.nav-link`, `.active`.
+2. **Dropdown**: `.dropdown`, `.dropdown-toggle`, `.dropdown-menu`, `.dropdown-menu-end`, `.dropdown-item`, `.dropdown-divider`.
+3. **Offcanvas**: `.offcanvas`, `.offcanvas-end`, `.offcanvas-header`, `.offcanvas-title`, `.offcanvas-body`.
+4. **Navs, Tabs & Pills**: `.nav`, `.nav-tabs`, `.nav-pills`, `.tab-content`, `.tab-pane`, `.fade`, `.show`, `.active`.
+5. **Modal**: `.modal`, `.fade`, `.modal-dialog`, `.modal-lg`, `.modal-dialog-centered`, `.modal-content`, `.modal-header`, `.modal-title`, `.modal-body`, `.modal-footer`.
+6. **Toast**: `.toast-container`, `.toast`, `.toast-body` kết hợp `.text-bg-primary`, `.text-bg-success`, `.text-bg-warning`, `.text-bg-danger`, `.text-bg-secondary`.
+7. **Card**: `.card`, `.card-header`, `.card-body`, `.card-title`, `.card-text`.
+8. **Table**: `.table`, `.table-responsive`, `.table-hover`, `.table-borderless`, `.align-middle`.
+9. **Buttons & Button Group**: `.btn`, `.btn-sm`, `.btn-lg`, `.btn-primary`, `.btn-secondary`, `.btn-success`, `.btn-light`, `.btn-outline-primary`, `.btn-outline-secondary`, `.btn-outline-danger`, `.btn-outline-light`, `.btn-group`, `.btn-close`, `.btn-close-white`.
+10. **Badge**: `.badge`, `.rounded-pill` (nhãn trạng thái đơn hàng, bàn ngồi và bộ đếm số lượng trên nút Giỏ món).
+11. **Alert**: `.alert`, `.alert-danger` (hiển thị thông báo lỗi đăng nhập trên `login.html` và cảnh báo trùng khung giờ đặt bàn trên `booking.html`).
+12. **Pagination**: `.pagination`, `.pagination-sm`, `.page-item` (`.active`, `.disabled`), `.page-link` (dùng chung cho thực đơn, cảm nhận trang chủ, POS, đơn hàng, lịch đặt bàn, hóa đơn và quản lý món).
+13. **Progress**: `.progress`, `.progress-bar` (biểu diễn tỷ lệ phần bán ra của Top 6 món bán chạy trên `admin.html`).
+
+---
+
+### 11.6. Biểu Mẫu & Kiểm Tra Hợp Lệ (Forms & Validation)
+- **Form Controls**: `.form-label`, `.form-control`, `.form-control-sm`, `.form-select`, `.form-select-sm`, `.form-text`.
+- **Checks & Switches**: `.form-check`, `.form-switch`, `.form-check-input`, `.form-check-label`.
+- **Radio Toggle Buttons**: `.btn-check` kết hợp `<label class="btn btn-outline-primary">` (chọn hình thức *Tại bàn / Mang đi* trên `cart.html`, `staff.html` và phương thức *Tiền mặt / Chuyển khoản* trong Modal thu ngân).
+- **Input Group**: `.input-group`, `.input-group-sm`, `.input-group-text` (ghép biểu tượng kính lúp tìm kiếm, nút ẩn/hiện mật khẩu, bộ đếm số lượng `+/-`, nút chuyển chế độ giảm giá `% / VNĐ` và đơn vị thuế `%`).
+- **Form Validation**:
+  - Thuộc tính `novalidate` trên thẻ `<form>` kết hợp `.needs-validation`, `.was-validated` và `form.checkValidity()` (`js/login.js`).
+  - Các lớp trạng thái `.is-invalid`, `.is-valid` và thông điệp `.invalid-feedback` kiểm tra dữ liệu trực tiếp khi `blur` / `submit` (`js/register.js`, `js/index.js`, `js/cart.js`, `js/admin.js`, `js/common.js`).
+
+---
+
+### 11.7. JavaScript API & Sự Kiện Vòng Đời Của Bootstrap 5
+Bên cạnh Data API tự động, mã nguồn JavaScript điều khiển trực tiếp các lớp trong namespace `window.bootstrap`:
+- **`bootstrap.Toast`**: Khởi tạo `new window.bootstrap.Toast(toastEl, { delay: 3400 })`, gọi `.show()` và lắng nghe sự kiện `hidden.bs.toast` để tự động dọn phần tử khỏi DOM sau khi thông báo đóng (`js/common.js`).
+- **`bootstrap.Modal`**: Sử dụng `window.bootstrap.Modal.getOrCreateInstance(modalEl)` với `.show()`, `.hide()`, kết hợp sự kiện `hidden.bs.modal` để xử lý hộp thoại xác nhận bất đồng bộ trả về `Promise<boolean>` trong `confirmDialog()` (`js/common.js`, `js/menu.js`, `js/staff.js`, `js/admin.js`).
+- **`bootstrap.Tab`**: Sử dụng `window.bootstrap.Tab.getOrCreateInstance(btn).show()` để mở đúng Tab theo tham số URL (`my-orders.html?tab=bookings`) hoặc tự động chuyển nhân viên từ sơ đồ bàn sang Tab POS / Tab xử lý đơn (`js/my-orders.js`, `js/staff.js`).
+
+---
+
+### 11.8. Nhóm Lớp Tiện Ích (Bootstrap 5 Utilities)
+- **Typography & Content**: `.h2`–`.h6`, `.display-4`–`.display-6`, `.lead`, `.small`, `.fs-3`–`.fs-6`, `.fw-normal`, `.fw-medium`, `.fw-semibold`, `.fw-bold`, `.fst-italic`, `.lh-1`, `.lh-sm`, `.text-start`, `.text-center`, `.text-end`, `.text-sm-end`, `.text-nowrap`, `.text-truncate`, `.text-break`, `.text-decoration-none`, `.list-unstyled`.
+- **Display, Flexbox & CSS Grid**: `.d-none`, `.d-block`, `.d-sm-inline`, `.d-lg-none`, `.d-flex`, `.d-inline-flex`, `.d-grid`, `.flex-column`, `.flex-sm-row`, `.flex-md-row`, `.flex-lg-row`, `.flex-wrap`, `.flex-nowrap`, `.flex-xl-nowrap`, `.flex-grow-1`, `.flex-shrink-0`, `.justify-content-center`, `.justify-content-between`, `.justify-content-end`, `.justify-content-sm-end`, `.align-items-start`, `.align-items-center`, `.align-items-end`, `.align-items-stretch`, `.align-items-md-center`, `.align-items-md-end`, `.align-items-lg-center`, `.align-self-start`, `.align-self-stretch`, `.align-self-md-auto`, `.align-self-lg-auto`, `.gap-1`–`.gap-4`, `.gap-sm-3`, `.gap-xl-1`.
+- **Position, Sizing, Image & Overflow**: `.sticky-top`, `.sticky-lg-top`, `.position-relative`, `.position-absolute`, `.position-fixed`, `.top-0`, `.bottom-0`, `.end-0`, `.start-100`, `.translate-middle`, `.w-100`, `.h-100`, `.img-fluid`, `.object-fit-cover`, `.overflow-auto`, `.overflow-hidden`, `.overflow-x-auto`, `.overflow-y-hidden`.
+- **Spacing, Borders, Radius & Shadows**: Hệ thống `.p-*` / `.px-*` / `.py-*` / `.pt-*` / `.pb-*` / `.ps-*` / `.pe-*` và `.m-auto` / `.mx-auto` / `.mt-*` / `.mb-*` / `.ms-*` / `.me-*` / `.mt-auto` đa điểm gãy; `.border`, `.border-0`, `.border-top`, `.border-bottom`, `.border-start`, `.border-start-0`, `.border-end-0`, `.border-3`, `.border-primary`, `.border-secondary`, `.border-secondary-subtle`, `.border-light-subtle`, `.border-opacity-10`, `.border-opacity-25`; `.rounded-3`, `.rounded-4`, `.rounded-top-4`, `.rounded-pill`, `.rounded-start-pill`, `.rounded-end-pill`, `.rounded-circle`; `.shadow`, `.shadow-sm`.
+- **Colors & Opacity**: `.bg-white`, `.bg-light`, `.bg-primary`, `.bg-warning`, `.bg-danger`, `.bg-secondary`, `.text-primary`, `.text-secondary-emphasis`, `.text-warning`, `.text-danger`, `.text-dark`, `.text-light`, `.text-white`, `.text-muted`, `.text-opacity-50`, `.text-opacity-75`, `.opacity-50`, `.opacity-75`.
