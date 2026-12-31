@@ -37,6 +37,10 @@
   --bs-link-hover-color: #123663;
 }
 
+html {
+  scroll-padding-top: 96px;
+}
+
 body {
   background-color: var(--portico-limewash);
   background-image:
@@ -371,8 +375,15 @@ select::picker-icon {
   background-color: rgba(223, 201, 166, 0.35) !important;
 }
 
+#appNavbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
 .majolica-band {
   height: 18px;
+  background-color: var(--portico-limewash);
   background-image: url("../assets/tile-pattern.svg");
   background-size: 36px 36px;
   background-repeat: repeat-x;
@@ -400,8 +411,22 @@ select::picker-icon {
 
 .portico-navbar {
   background-color: rgba(250, 247, 242, 0.97);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--portico-sand);
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#appNavbar.is-scrolled .portico-navbar {
+  background-color: rgba(250, 247, 242, 0.99);
+  box-shadow: 0 8px 22px rgba(27, 77, 137, 0.1);
+}
+
+@media (max-width: 1199.98px) {
+  .portico-navbar .navbar-collapse {
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
 }
 
 .brand-wordmark {

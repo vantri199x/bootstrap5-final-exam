@@ -121,9 +121,10 @@ window.Portico = window.Portico || {};
         <a href="register.html" class="btn btn-terracotta rounded-pill px-3">Đăng ký</a>
       `;
 
+    host.classList.add("sticky-top", "no-print");
     host.innerHTML = `
       <div class="majolica-band no-print"></div>
-      <nav class="navbar navbar-expand-xl portico-navbar sticky-top py-2 no-print">
+      <nav class="navbar navbar-expand-xl portico-navbar py-2 no-print">
         <div class="container-xxl px-3 px-lg-4">
           <a class="navbar-brand d-flex align-items-center gap-2 me-2" href="index.html">
             <img src="assets/logo-arch.svg" alt="Caffè Portico" width="42" height="42">
@@ -162,6 +163,12 @@ window.Portico = window.Portico || {};
         ns.auth.logout();
       });
     }
+
+    function syncNavbarScrollState() {
+      host.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
+    syncNavbarScrollState();
+    window.addEventListener("scroll", syncNavbarScrollState, { passive: true });
   }
 
   function renderQuickCartOffcanvas() {
